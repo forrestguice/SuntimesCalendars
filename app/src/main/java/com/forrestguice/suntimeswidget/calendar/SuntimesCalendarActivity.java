@@ -277,6 +277,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
 
     ///////////////////////////////////////////////////////////////////////////////////////////////
 
+    @Nullable
     private static SuntimesCalendarTaskService calendarTaskService;
     static boolean boundToTaskService = false;
 
@@ -291,7 +292,9 @@ public class SuntimesCalendarActivity extends AppCompatActivity
     @Override
     protected void onStop() {
         super.onStop();
-        calendarTaskService.removeCalendarServiceListener(serviceListener);
+        if (calendarTaskService != null) {
+            calendarTaskService.removeCalendarServiceListener(serviceListener);
+        }
         unbindService(calendarSyncServiceConnection);
         boundToTaskService = false;
     }
@@ -424,7 +427,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         mainFragment.setAboutClickListener(onAboutClick);
         mainFragment.setProviderVersion(providerVersionCode);
         mainFragment.setSupportFragmentManager(getSupportFragmentManager());
-        if (boundToTaskService) {
+        if (boundToTaskService && calendarTaskService != null) {
             mainFragment.setIsBusy(calendarTaskService.isBusy());
         }
         SuntimesCalendarDescriptor.reinitDescriptors(context);
@@ -467,7 +470,11 @@ public class SuntimesCalendarActivity extends AppCompatActivity
 
                         ArrayList<SuntimesCalendarTaskItem> items = loadItems(this.getIntent(), true);
                         savePendingItems(this, taskIntent, items);
-                        calendarTaskService.runCalendarTask(context, taskIntent, false, false, mainFragment.calendarTaskListener);
+                        if (calendarTaskService != null) {
+                            calendarTaskService.runCalendarTask(context, taskIntent, false, false, mainFragment.calendarTaskListener);
+                        } else {
+                            Log.e(TAG, "onRequestPermissionResult: task service is null!");
+                        }
 
                         if (mainFragment != null)
                         {
@@ -501,7 +508,11 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                         }
 
                         savePendingItems(this, taskIntent, items);
-                        calendarTaskService.runCalendarTask(context, taskIntent, !enabled, true, mainFragment.calendarTaskListener);
+                        if (calendarTaskService != null) {
+                            calendarTaskService.runCalendarTask(context, taskIntent, !enabled, true, mainFragment.calendarTaskListener);
+                        } else {
+                            Log.e(TAG, "onRequestPermissionResult: task service is null!");
+                        }
 
                         SharedPreferences.Editor pref = PreferenceManager.getDefaultSharedPreferences(context).edit();
                         pref.putBoolean(SuntimesCalendarSettings.PREF_KEY_CALENDARS_ENABLED, enabled);
@@ -752,7 +763,9 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                 {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        calendarTaskService.cancelRunningTask();
+                        if (calendarTaskService != null) {
+                            calendarTaskService.cancelRunningTask();
+                        }
                     }
                 });
                 confirmCancel.show();
@@ -1625,7 +1638,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             Intent taskIntent = new Intent(getActivity(), SuntimesCalendarSyncService.class);
             taskIntent.setAction(taskAction);
             savePendingItems(activity, taskIntent);
-            return calendarTaskService.runCalendarTask(activity, taskIntent, !enabled, true, calendarTaskListener);
+            return (calendarTaskService != null && calendarTaskService.runCalendarTask(activity, taskIntent, !enabled, true, calendarTaskListener));
         }
 
         protected boolean runCalendarTask1(Activity activity, String calendar, boolean enabled)
@@ -1633,7 +1646,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             Intent taskIntent = new Intent(getActivity(), SuntimesCalendarSyncService.class);
             taskIntent.setAction( SuntimesCalendarTaskService.ACTION_UPDATE_CALENDARS );
             savePendingItem(activity, taskIntent, calendar, enabled);
-            return calendarTaskService.runCalendarTask(activity, taskIntent, false, true, calendarTaskListener);
+            return (calendarTaskService != null && calendarTaskService.runCalendarTask(activity, taskIntent, false, true, calendarTaskListener));
         }
 
         protected boolean runCalendarTask2(Activity activity, String calendar)
@@ -1641,7 +1654,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             Intent taskIntent = new Intent(getActivity(), SuntimesCalendarSyncService.class);
             taskIntent.setAction( SuntimesCalendarTaskService.ACTION_UPDATE_REMINDERS );
             savePendingItem(activity, taskIntent, calendar, SuntimesCalendarTaskItem.ACTION_REMINDERS_UPDATE);
-            return calendarTaskService.runCalendarTask(activity, taskIntent, false, true, calendarTaskListener);
+            return (calendarTaskService != null && calendarTaskService.runCalendarTask(activity, taskIntent, false, true, calendarTaskListener));
         }
 
         /**
@@ -1653,7 +1666,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             taskIntent.setAction( SuntimesCalendarTaskService.ACTION_WRITE_CALENDARS );
             taskIntent.putExtra( SuntimesCalendarTaskService.EXTRA_WRITE_URI, uri );
             savePendingItem(activity, taskIntent, calendar, SuntimesCalendarTaskItem.ACTION_CREATE_FILE);
-            return calendarTaskService.runCalendarTask(activity, taskIntent, false, true, uri, calendarTaskListener);
+            return (calendarTaskService != null && calendarTaskService.runCalendarTask(activity, taskIntent, false, true, uri, calendarTaskListener));
         }
 
         private Preference.OnPreferenceChangeListener onPreferenceChanged0(final Activity activity)
