@@ -132,6 +132,12 @@ public class SuntimesCalendarPreference extends CheckBoxPreference
         resID_noteFormat = stringFormatResourceID;
     }
 
+    public void setHighlighted(boolean value) {
+        if (layout != null) {
+            layout.setSelected(value);
+        }
+    }
+
     private Integer backgroundColor = null;
     public void setBackgroundColor(Integer color)
     {

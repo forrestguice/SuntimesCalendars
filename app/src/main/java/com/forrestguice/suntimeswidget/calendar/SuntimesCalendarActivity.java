@@ -1024,7 +1024,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                 {
                     @Override
                     public void onClick(View v) {
-                        showContextMenu(context, v, calendar);
+                        showContextMenu(context, v, calendar, calendarPref);
                     }
                 }));
                 calendarPrefs.put(calendar, calendarPref);
@@ -1108,7 +1108,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             {
                 @Override
                 public void onClick(View v) {
-                    showContextMenu(context, v, calendar);
+                    showContextMenu(context, v, calendar, calendarPref);
                 }
             }));
             return calendarPref;
@@ -1119,10 +1119,18 @@ public class SuntimesCalendarActivity extends AppCompatActivity
          * @param context context
          * @param calendar calendar
          */
-        protected boolean showContextMenu(Context context, View v, String calendar)
+        protected boolean showContextMenu(Context context, View v, String calendar, SuntimesCalendarPreference pref)
         {
             PopupMenu menu = PopupMenuCompat.createMenu(context, v, R.menu.menu_context, onContextMenuClick(context, calendar));
             updateContextMenu(context, menu, calendar);
+            menu.setOnDismissListener(new PopupMenu.OnDismissListener()
+            {
+                @Override
+                public void onDismiss(PopupMenu menu) {
+                    pref.setHighlighted(false);
+                }
+            });
+            pref.setHighlighted(true);
             menu.show();
             return true;
         }
