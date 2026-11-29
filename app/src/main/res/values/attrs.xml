@@ -10,6 +10,7 @@
     <attr name="dialogBackgroundAlt" format="reference" />
 
     <attr name="cardBackground" format="reference" />
+    <attr name="prefBackground" format="reference" />
 
     <attr name="snackbar_textColor" format="reference" />
     <attr name="snackbar_accentColor" format="reference" />
