@@ -1139,7 +1139,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         {
             MenuItem events_item = menu.getMenu().findItem(R.id.action_flags);
             if (events_item != null) {
-                //SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, calendar));
+                //SuntimesCalendar calendarObj = getCalendar(context, calendar);
                 //events_item.setEnabled(!calendarObj.defaultFlags().isEmpty());
             }
         }
@@ -1180,6 +1180,17 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             });
         }
 
+        @Nullable
+        protected SuntimesCalendar getCalendar(@Nullable Context context, @NonNull String calendar)
+        {
+            SuntimesCalendarDescriptor descriptor = SuntimesCalendarDescriptor.getDescriptor(context, calendar);
+            SuntimesCalendar calendarObj = (descriptor != null ? new SuntimesCalendarFactory().createCalendar(context, descriptor, getSettings()) : null);
+            if (calendarObj == null) {
+                Log.e(TAG, "getCalendar: null calendar! :: " + calendar);
+            }
+            return calendarObj;
+        }
+
         /**
          * showFlagDialog
          */
@@ -1187,7 +1198,10 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         private static final String DIALOGTAG_FLAGS = "flags";
         protected void showFlagDialog(Context context, String calendar)
         {
-            SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, calendar), getSettings());
+            SuntimesCalendar calendarObj = getCalendar(context, calendar);
+            if (calendarObj == null) {
+                return;
+            }
             EventFlagsDialog dialog = new EventFlagsDialog();
             dialog.setCalendar(calendar);
             dialog.setSettings(getSettings());
@@ -1213,7 +1227,10 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         private static final String DIALOGTAG_TEMPLATE = "configtemplate";
         protected void showTemplateDialog(Context context, String calendar)
         {
-            SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, calendar), getSettings());
+            SuntimesCalendar calendarObj = getCalendar(context, calendar);
+            if (calendarObj == null) {
+                return;
+            }
             TemplateDialog dialog = new TemplateDialog();
             dialog.setCalendar(calendar);
             dialog.setSettings(getSettings());
@@ -1279,7 +1296,10 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         //private static final String DIALOGTAG_TITLE = "configtitle";
         protected void showTitleDialog(final Context context, final String calendar)
         {
-            SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, calendar), getSettings());
+            SuntimesCalendar calendarObj = getCalendar(context, calendar);
+            if (calendarObj == null) {
+                return;
+            }
 
             LayoutInflater inflater = (LayoutInflater) getActivity().getSystemService(Context.LAYOUT_INFLATER_SERVICE);
             View editView = inflater.inflate(R.layout.layout_edit_title, null, false);
@@ -1314,7 +1334,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                 @Override
                 public void onClick(DialogInterface dialogInterface, int i)
                 {
-                    String title = editTitle.getText().toString();
+                    String title = (editTitle != null ? editTitle.getText().toString() : null);
                     if (isValidTitle(title)) {
                         applyCalendarTitle(context, calendar, title);
                     }
@@ -1336,11 +1356,13 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                 {
                     if (item.getItemId() == R.id.action_defaults)
                     {
-                        SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, calendar), getSettings());
-                        if (edit != null) {
-                            edit.setText(calendarObj.defaultCalendarTitle());
+                        SuntimesCalendar calendarObj = getCalendar(context, calendar);
+                        if (calendarObj != null) {
+                            if (edit != null) {
+                                edit.setText(calendarObj.defaultCalendarTitle());
+                            }
+                            applyCalendarTitle(context, calendar, calendarObj.defaultCalendarTitle());
                         }
-                        applyCalendarTitle(context, calendar, calendarObj.defaultCalendarTitle());
                         return true;
                     } else return false;
                 }
@@ -1353,7 +1375,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         {
             SuntimesCalendarSettings settings = getSettings();
             settings.savePrefCalendarTitle(getActivity(), calendar, title);
-            Toast.makeText(getActivity(), getString(R.string.title_dialog_saved_toast, title), Toast.LENGTH_SHORT).show();
+            Toast.makeText(getActivity(), context.getString(R.string.title_dialog_saved_toast, title), Toast.LENGTH_SHORT).show();
 
             SuntimesCalendarDescriptor.reinitDescriptors(context);
             SuntimesCalendarPreference pref = calendarPrefs.get(calendar);
