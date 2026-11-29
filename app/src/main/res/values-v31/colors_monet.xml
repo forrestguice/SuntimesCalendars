@@ -10,6 +10,8 @@
     <color name="monet_hr_dark">@android:color/system_neutral1_600</color>
     <color name="monet_menu_bg_dark">@android:color/system_neutral1_800</color>
     <color name="monet_alertdialog_bg_dark">@color/monet_menu_bg_dark</color>
+    <color name="monet_item_bg_pressed_dark">@android:color/system_accent3_800</color>
+    <color name="monet_item_bg_selected_dark">@android:color/system_accent3_900</color>
 
     <color name="monet_primaryColor_light">@android:color/system_neutral2_50</color>
     <color name="monet_primaryColorDark_light">@android:color/system_neutral1_400</color>
@@ -21,4 +23,6 @@
     <color name="monet_hr_light">@android:color/system_neutral1_400</color>
     <color name="monet_menu_bg_light">@android:color/system_neutral2_50</color>
     <color name="monet_alertdialog_bg_light">@color/monet_menu_bg_light</color>
+    <color name="monet_item_bg_pressed_light">@android:color/system_accent3_200</color>
+    <color name="monet_item_bg_selected_light">@android:color/system_accent3_100</color>
 </resources>
