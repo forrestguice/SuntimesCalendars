@@ -41,6 +41,11 @@
     <color name="card_bg_dark">@color/grey_800</color>
     <color name="card_bg_light">@color/grey_100</color>
 
+    <color name="item_bg_pressed_dark">@color/teal_a700</color>
+    <color name="item_bg_selected_dark">@color/teal_700</color>
+    <color name="item_bg_pressed_light">@color/teal_a700</color>
+    <color name="item_bg_selected_light">@color/teal_200</color>
+
     <color name="card_bg_contrast_dark">@color/grey_900</color>
     <color name="card_bg_contrast_light">@color/grey_100</color>
 
