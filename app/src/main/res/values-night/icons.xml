@@ -20,4 +20,5 @@
     <drawable name="check_favorite_ref">@drawable/check_favorite_dark</drawable>
 
     <drawable name="selectable_item_ref">@drawable/material_selectable_item_dark</drawable>
+    <drawable name="contrast_selectable_item_ref">@drawable/mcontrast_selectable_item_dark</drawable>
 </resources>
