@@ -14,7 +14,7 @@
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/button_options"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:src="?attr/icActionCalendar" app:fabSize="mini"
+            android:src="?attr/icActionCalendar" app:fabSize="mini" app:ensureMinTouchTargetSize="true"
             app:backgroundTint="?attr/colorBackgroundFloating"
             android:layout_marginTop="8dp" android:layout_marginBottom="8dp"
             android:layout_gravity="center"
