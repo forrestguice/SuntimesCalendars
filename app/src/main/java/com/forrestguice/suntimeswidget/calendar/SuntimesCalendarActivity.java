@@ -1778,7 +1778,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                             }
 
                         } else {
-                            showConfirmDialog(activity, calendar, enabled);
+                            showConfirmDialog(activity, calendar, enabled, calendarPrefs.get(calendar));
                             return false;
                         }
 
@@ -1804,10 +1804,10 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             builder.show();
         }
 
-        protected void showConfirmDialog(final Context context, final String calendar, boolean add)
+        protected void showConfirmDialog(final Context context, final String calendar, boolean add, @Nullable SuntimesCalendarPreference pref)
         {
             AlertDialog.Builder builder = new AlertDialog.Builder(context);
-            builder.setTitle(getString(add ? R.string.confirm_add_message1 : R.string.confirm_clear_message1));
+            builder.setTitle(context.getString(add ? R.string.confirm_add_message1 : R.string.confirm_clear_message1));
 
             final TextView textView = new TextView(context);
             textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
@@ -1860,7 +1860,32 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             builder.setPositiveButton(android.R.string.yes, onOkClick);
             builder.setNegativeButton(android.R.string.cancel, null);
             builder.setNeutralButton(R.string.configLabel_options, onOptionsClick);
-            builder.show();
+
+            DialogInterface.OnDismissListener onDismissListener = new DialogInterface.OnDismissListener()
+            {
+                @Override
+                public void onDismiss(DialogInterface dialogInterface) {
+                    if (pref != null) {
+                        pref.setHighlighted(false);
+                    }
+                }
+            };
+            DialogInterface.OnShowListener onShowListener = new DialogInterface.OnShowListener()
+            {
+                @Override
+                public void onShow(DialogInterface dialogInterface) {
+                    if (pref != null) {
+                        pref.setHighlighted(true);
+                    }
+                }
+            };
+
+            AlertDialog dialog = builder.create();
+            if (Build.VERSION.SDK_INT >= 17) {
+                dialog.setOnShowListener(onShowListener);
+                dialog.setOnDismissListener(onDismissListener);
+            }
+            dialog.show();
         }
 
         private CharSequence createConfirmDialogMessage(Context context, String calendar, boolean add)
