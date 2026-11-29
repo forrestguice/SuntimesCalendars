@@ -33,6 +33,7 @@ import com.forrestguice.suntimescalendars.R;
 public class SuntimesCalendarPreference extends CheckBoxPreference
 {
     protected FloatingActionButton button;
+    protected View buttonFrame;
     protected View layout;
 
     public SuntimesCalendarPreference(Context context, AttributeSet attrs, int defStyleAttr) {
@@ -83,6 +84,15 @@ public class SuntimesCalendarPreference extends CheckBoxPreference
             }
             button.setOnClickListener(onIconClick);
         }
+
+        buttonFrame = view.findViewById(R.id.icon_frame);
+        buttonFrame.setOnClickListener(new View.OnClickListener()
+        {
+            @Override
+            public void onClick(View view) {
+                performClickIcon();
+            }
+        });
     }
 
     @Override

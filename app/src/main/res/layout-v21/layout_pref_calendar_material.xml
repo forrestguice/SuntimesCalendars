@@ -10,20 +10,22 @@
         android:minHeight="?android:attr/listPreferredItemHeight"
         android:background="?attr/prefBackground"
         android:descendantFocusability="blocksDescendants"
-        android:paddingStart="10dp"
+        android:paddingStart="0dp"
         android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
         android:orientation="horizontal">
 
         <FrameLayout
             android:id="@+id/icon_frame"
-            android:layout_width="wrap_content" android:layout_height="match_parent">
+            android:layout_width="wrap_content" android:layout_height="match_parent"
+            android:minWidth="48dp" android:paddingStart="10dp" android:paddingEnd="2dp"
+            android:background="?attr/selectableItemBackground">
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/button_options"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:src="?attr/icActionCalendar" app:fabSize="mini"
                 app:backgroundTint="?attr/colorBackgroundFloating"
-                android:layout_margin="8dp"
+                android:layout_margin="4dp"
                 android:layout_gravity="center"
                 android:contentDescription="@string/configLabel_options" />
 
