@@ -29,7 +29,7 @@
         <ImageButton android:id="@+id/back_button"
             android:src="?attr/icActionBack"
             android:background="?selectableItemBackground"
-            android:layout_width="48dp" android:layout_height="match_parent"
+            android:layout_width="48dp" android:layout_height="match_parent" android:minHeight="48dp"
             android:layout_gravity="center_vertical"
             android:paddingLeft="12dp" android:paddingStart="12dp"
             android:paddingRight="12dp" android:paddingEnd="12dp"
@@ -65,7 +65,7 @@
 
         <ImageButton android:id="@+id/accept_button"
             android:src="?attr/icActionAccept" android:background="?selectableItemBackground"
-            android:layout_width="64dp" android:layout_height="match_parent"
+            android:layout_width="64dp" android:layout_height="match_parent" android:minHeight="48dp"
             android:padding="8dp"
             android:layout_gravity="center_vertical"
             android:contentDescription="@string/dialog_ok" />
