@@ -28,9 +28,6 @@
     <color name="text_disabled_light">#39000000</color>
     <color name="text_disabled_dark">#4Dffffff</color>
 
-    <color name="red_800">#c62828</color>
-    <color name="orange_900">#e65100</color>
-
     <color name="primaryColor_contrast_light">@color/grey_100</color>
     <color name="primaryColor_contrast_dark">@color/grey_900</color>
 
@@ -96,11 +93,43 @@
     <color name="grey_999">#ff111111</color>
 
     <!-- indigo -->
-    <color name="indigo_a100">#8C9EFF</color>
-    <color name="indigo_a200">#536DFE</color>
+    <color name="indigo_50">#FFE8EAF6</color>
+    <color name="indigo_100">#FFC5CAE9</color>
+    <color name="indigo_200">#FF9FA8DA</color>
+    <color name="indigo_300">#FF7986CB</color>
+    <color name="indigo_400">#FF5C6BC0</color>
+    <color name="indigo_500">#FF3F51B5</color>
+    <color name="indigo_600">#FF3949AB</color>
+    <color name="indigo_700">#FF303F9F</color>
+    <color name="indigo_800">#FF283593</color>
+    <color name="indigo_900">#FF1A237E</color>
+    <color name="indigo_999">#FF0c1140</color>
+    <color name="indigo_a100">#FF8C9EFF</color>
+    <color name="indigo_a200">#FF536DFE</color>
+    <color name="indigo_a400">#FF3D5AFE</color>
+    <color name="indigo_a700">#FF304FFE</color>
 
     <!-- teal -->
-    <color name="deep_teal_200">#ff80cbc4</color>
-    <color name="deep_teal_500">#ff009688</color>
+    <color name="teal_50">#FFE0F2F1</color>
+    <color name="teal_100">#FFB2DFDB</color>
+    <color name="teal_200">#ff80cbc4</color>
+    <color name="teal_300">#FF4DB6AC</color>
+    <color name="teal_400">#FF26A69A</color>
+    <color name="teal_500">#ff009688</color>
+    <color name="teal_600">#FF00897B</color>
+    <color name="teal_700">#FF00796B</color>
+    <color name="teal_800">#FF00695C</color>
+    <color name="teal_900">#FF004D40</color>
+    <color name="teal_999">#FF001a16</color>
+    <color name="teal_a100">#FFA7FFEB</color>
+    <color name="teal_a200">#FF64FFDA</color>
+    <color name="teal_a400">#FF1DE9B6</color>
+    <color name="teal_a700">#FF00BFA5</color>
+
+    <color name="deep_teal_200">@color/teal_200</color>
+    <color name="deep_teal_500">@color/teal_500</color>
+
+    <color name="red_800">#c62828</color>
+    <color name="orange_900">#e65100</color>
 
 </resources>
