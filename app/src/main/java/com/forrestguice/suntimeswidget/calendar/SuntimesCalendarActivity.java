@@ -1347,7 +1347,13 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                 }
             });
             builder.setNegativeButton(getString(R.string.dialog_cancel), null);
-            builder.show();
+
+            AlertDialog dialog = builder.create();
+            if (Build.VERSION.SDK_INT >= 17) {
+                dialog.setOnShowListener(onShowListener(getCalendarPref(calendar)));
+                dialog.setOnDismissListener(onDismissListener(getCalendarPref(calendar)));
+            }
+            dialog.show();
         }
         protected boolean isValidTitle(@Nullable String title) {
             return (title != null && !title.trim().isEmpty());
@@ -1861,16 +1867,17 @@ public class SuntimesCalendarActivity extends AppCompatActivity
             builder.setNegativeButton(android.R.string.cancel, null);
             builder.setNeutralButton(R.string.configLabel_options, onOptionsClick);
 
-            DialogInterface.OnDismissListener onDismissListener = new DialogInterface.OnDismissListener()
-            {
-                @Override
-                public void onDismiss(DialogInterface dialogInterface) {
-                    if (pref != null) {
-                        pref.setHighlighted(false);
-                    }
-                }
-            };
-            DialogInterface.OnShowListener onShowListener = new DialogInterface.OnShowListener()
+            AlertDialog dialog = builder.create();
+            if (Build.VERSION.SDK_INT >= 17) {
+                dialog.setOnShowListener(onShowListener(pref));
+                dialog.setOnDismissListener(onDismissListener(pref));
+            }
+            dialog.show();
+        }
+
+        protected DialogInterface.OnShowListener onShowListener(SuntimesCalendarPreference pref)
+        {
+            return new DialogInterface.OnShowListener()
             {
                 @Override
                 public void onShow(DialogInterface dialogInterface) {
@@ -1879,13 +1886,18 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                     }
                 }
             };
-
-            AlertDialog dialog = builder.create();
-            if (Build.VERSION.SDK_INT >= 17) {
-                dialog.setOnShowListener(onShowListener);
-                dialog.setOnDismissListener(onDismissListener);
-            }
-            dialog.show();
+        }
+        protected DialogInterface.OnDismissListener onDismissListener(SuntimesCalendarPreference pref)
+        {
+            return new DialogInterface.OnDismissListener()
+            {
+                @Override
+                public void onDismiss(DialogInterface dialogInterface) {
+                    if (pref != null) {
+                        pref.setHighlighted(false);
+                    }
+                }
+            };
         }
 
         private CharSequence createConfirmDialogMessage(Context context, String calendar, boolean add)
