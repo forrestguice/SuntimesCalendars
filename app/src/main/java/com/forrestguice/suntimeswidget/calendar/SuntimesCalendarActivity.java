@@ -1072,7 +1072,13 @@ public class SuntimesCalendarActivity extends AppCompatActivity
 
                     } else {
                         Log.w(TAG, "CalendarTaskService is not yet bound! attempt " + (saveAttempts+1) + ", deferring " + RETRY_DELAY + " ms...");
-                        getView().postDelayed(new Runnable()
+                        View v = getView();
+                        if (v == null) {
+                            Log.e(TAG, "CalendarTaskService is not yet bound! attempt " + (saveAttempts+1) + ", tried deferring " + RETRY_DELAY + " ms... but the view is null!");
+                            return false;
+                        }
+
+                        v.postDelayed(new Runnable()
                         {
                             public void run() {
                                 saveCalendarToFile(context, calendar, uri);
@@ -1137,11 +1143,11 @@ public class SuntimesCalendarActivity extends AppCompatActivity
 
         protected void updateContextMenu(Context context, PopupMenu menu, String calendar)
         {
-            MenuItem events_item = menu.getMenu().findItem(R.id.action_flags);
-            if (events_item != null) {
+            //MenuItem events_item = menu.getMenu().findItem(R.id.action_flags);
+            //if (events_item != null) {
                 //SuntimesCalendar calendarObj = getCalendar(context, calendar);
                 //events_item.setEnabled(!calendarObj.defaultFlags().isEmpty());
-            }
+            //}
         }
 
         protected PopupMenu.OnMenuItemClickListener onContextMenuClick(final Context context, final String calendar)
@@ -1374,8 +1380,8 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         protected void applyCalendarTitle(final Context context, final String calendar, final String title)
         {
             SuntimesCalendarSettings settings = getSettings();
-            settings.savePrefCalendarTitle(getActivity(), calendar, title);
-            Toast.makeText(getActivity(), context.getString(R.string.title_dialog_saved_toast, title), Toast.LENGTH_SHORT).show();
+            settings.savePrefCalendarTitle(context, calendar, title);
+            Toast.makeText(context, context.getString(R.string.title_dialog_saved_toast, title), Toast.LENGTH_SHORT).show();
 
             SuntimesCalendarDescriptor.reinitDescriptors(context);
             SuntimesCalendarPreference pref = calendarPrefs.get(calendar);
@@ -1647,7 +1653,9 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                             Log.w(TAG, "onCreate: out of sync! setting " + calendar + " to " + (enabled0 ? "enabled" : "disabled"));
                             prefs.putBoolean(SuntimesCalendarSettings.PREF_KEY_CALENDARS_CALENDAR + calendar, enabled0);
                             prefs.apply();
-                            calendarPref.setChecked(enabled0);
+                            if (calendarPref != null) {
+                                calendarPref.setChecked(enabled0);
+                            }
                         }
 
                         int color1 = settings.loadPrefCalendarColor(activity, calendar);
@@ -1655,10 +1663,14 @@ public class SuntimesCalendarActivity extends AppCompatActivity
                             Log.w(TAG, "onCreate: out of sync! setting " + calendar + " color to " + color0);
                             prefs.putInt(SuntimesCalendarSettings.PREF_KEY_CALENDARS_COLOR + calendar, color0);
                             prefs.apply();
-                            calendarPref.setIconColor(createColorStateList(color0));
+                            if (calendarPref != null) {
+                                calendarPref.setIconColor(createColorStateList(color0));
+                            }
                         }
                     }
-                    calendarPref.setNote(settings.loadCalendarNote(activity, calendar, SuntimesCalendarSettings.NOTE_LOCATION_NAME));
+                    if (calendarPref != null) {
+                        calendarPref.setNote(settings.loadCalendarNote(activity, calendar, SuntimesCalendarSettings.NOTE_LOCATION_NAME));
+                    }
                 }
             }
         }
@@ -1855,7 +1867,7 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         {
             SuntimesCalendarDescriptor descriptor = SuntimesCalendarDescriptor.getDescriptor(context, calendar);
             String locationDisplay = (add ? getLocationString(context) : getSettings().loadCalendarNote(context, calendar, SuntimesCalendarSettings.NOTE_LOCATION_NAME));
-            String calendarDisplay = getCalendarDisplayString(context, descriptor, locationDisplay);
+            String calendarDisplay = (descriptor != null ? getCalendarDisplayString(context, descriptor, locationDisplay) : "");
             if (locationDisplay != null)
             {
                 SpannableString span = new SpannableString(calendarDisplay);
@@ -1874,10 +1886,10 @@ public class SuntimesCalendarActivity extends AppCompatActivity
         /**
          * getCalendarDisplayString
          */
-        public static String getCalendarDisplayString(Context context, SuntimesCalendarDescriptor descriptor, @Nullable CharSequence locationDisplay)
+        public static String getCalendarDisplayString(Context context, @Nullable SuntimesCalendarDescriptor descriptor, @Nullable CharSequence locationDisplay)
         {
             String calendarDisplay;
-            calendarDisplay = descriptor.calendarTitle();
+            calendarDisplay = (descriptor != null ? descriptor.calendarTitle() : "");
             return (locationDisplay != null) ? context.getString(R.string.confirm_display_format, calendarDisplay, locationDisplay) : calendarDisplay;
         }
 
