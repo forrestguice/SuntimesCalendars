@@ -1,5 +1,11 @@
 ### ~
 
+### v0.7.1 (2026-12-04)
+* fixes bug "calendar buttons are smaller than minimum touch target size (WCAG)" (#80).
+* fixes bug "overflow button is smaller than minimum touch target size (WCAG)" (#80).
+* misc ui; context menus and dialogs now highlight the corresponding calendar item.
+* adds translation to Italian (it) (contributed by McCio) (#78).
+
 ### v0.7.0 (2026-09-07)
 * adds support for saving calendars to .ics.
 * adds "template preview" dialog.

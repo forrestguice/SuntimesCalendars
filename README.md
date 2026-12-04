@@ -63,7 +63,7 @@ Hungarian translation by <u>Erci</u>.<br/>
 Catalan and Spanish translations by <u>Raulvo</u> and <u>gnusuari0</u>.<br/>
 Basque translation by <u>beriain</u>.<br/>
 Norwegian translation by <u>FTno</u>.<br/>
-Italian translation by <u>Matteo Caoduro</u>.<br/>
+Italian translation by <u>Matteo Caoduro</u> and <u>McCio</u>.<br/>
 Traditional Chinese translation by <u>ft42</u>.<br />
 Brazilian Portuguese translation by <u>NetoSilva</u>, <u>Nelson&#160;A.&#160;de&#160;Oliveira</u>, and <u>Enrico S. B. Fraletti</u>.<br />
 Dutch translation by <u>Joppla</u>.<br />

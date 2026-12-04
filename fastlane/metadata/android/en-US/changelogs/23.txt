@@ -1,0 +1,2 @@
+- fixes miscellaneous accessibility issues (WCAG) (#80).
+- adds translation to Italian.
