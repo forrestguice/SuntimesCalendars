@@ -8,8 +8,7 @@
     <TextView
         android:id="@+id/text_title"
         android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:textAppearance="@style/TextAppearance.AppCompat.Title"
-        android:textSize="?attr/text_size_large"
+        android:textAppearance="@style/TextView.Dialog.Title"
         tools:text="Title" />
 
 </LinearLayout>

@@ -27,9 +27,8 @@
         <TextView android:id="@android:id/title"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:singleLine="true"
-            android:textAppearance="?android:attr/textAppearanceLarge"
+            style="@style/TextView.Dialog.Title"
             android:textSize="?attr/text_size_medium"
-            android:textColor="?android:attr/textColorPrimary"
             android:ellipsize="marquee" android:fadingEdge="horizontal"
             tools:text="Title" />
 
@@ -37,9 +36,7 @@
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_alignStart="@android:id/title"
             android:layout_below="@android:id/title"
-            android:textAppearance="?android:attr/textAppearanceSmall"
-            android:textColor="?android:attr/textColorSecondary"
-            android:textSize="?attr/text_size_small"
+            style="@style/TextView.Dialog.Subtitle"
             android:maxLines="6"
             tools:text="Summary"/>
     </RelativeLayout>

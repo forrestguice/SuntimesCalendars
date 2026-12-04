@@ -25,13 +25,13 @@
         android:layout_width="0dp" android:layout_height="match_parent"
         android:layout_weight="1"
         android:hint="@string/help_pattern_event"
-        android:textSize="?attr/text_size_small"
+        style="@style/TextView.Dialog.Edit"
         android:inputType="text" android:importantForAutofill="no"
         tools:text="String" />
 
     <ImageButton android:id="@+id/btn_clear" android:visibility="gone"
         android:layout_width="48dp" android:layout_height="48dp"
-        android:background="?attr/selectableItemBackground" android:padding="8dp"
+        style="@style/ActionButton" android:padding="8dp"
         android:contentDescription="@string/action_deleteReminder" android:src="?attr/icActionDelete" />
 
 </LinearLayout>

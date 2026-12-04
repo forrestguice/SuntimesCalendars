@@ -34,14 +34,14 @@
 
         <ImageButton android:id="@+id/btn_delete"
             android:layout_width="48dp" android:layout_height="48dp"
-            android:background="?attr/selectableItemBackground" android:padding="8dp"
+            style="@style/ActionButton" android:padding="8dp"
             android:contentDescription="@string/action_deleteReminder" android:src="?attr/icActionDelete" />
 
     </LinearLayout>
 
     <CheckBox android:id="@+id/check_afterEvent"
         android:layout_width="wrap_content" android:layout_height="match_parent"
-        android:textSize="?attr/text_size_small"
+        style="@style/TextView.Dialog.Check"
         android:text="@string/reminder_afterEvent" />
 
     <View android:layout_width="match_parent" android:layout_height="1dp"

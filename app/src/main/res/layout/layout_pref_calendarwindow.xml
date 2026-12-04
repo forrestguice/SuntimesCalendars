@@ -27,7 +27,8 @@
         android:layout_margin="8dp">
 
         <TextView android:id="@+id/label_past"
-            android:textSize="?attr/text_size_small" tools:text="1 year ago"
+            style="@style/TextView.Dialog.Text"
+            tools:text="1 year ago"
             android:layout_width="wrap_content" android:layout_height="wrap_content" />
 
     </LinearLayout>
@@ -49,12 +50,14 @@
         android:layout_marginTop="16dp" android:layout_marginBottom="8dp">
 
         <TextView android:id="@+id/label_future"
-            android:textSize="?attr/text_size_small" tools:text="2 years from now"
+            style="@style/TextView.Dialog.Text"
+            tools:text="2 years from now"
             android:layout_width="wrap_content" android:layout_height="wrap_content" />
 
     </LinearLayout>
     
     <TextView android:id="@+id/txt_message0"
+        style="@style/TextView.Dialog.Text"
         android:background="?attr/selectableItemBackground"
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:gravity="center"

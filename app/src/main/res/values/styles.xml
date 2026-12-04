@@ -385,11 +385,79 @@
         <item name="android:textSize">14sp</item>
     </style>
 
+    <style name="ActionButton">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+    <style name="ActionButton.Help">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:src">?attr/icActionHelp</item>
+        <item name="android:tint">?attr/text_accentColor</item>
+        <item name="android:contentDescription">@string/action_help</item>
+    </style>
+    <style name="ActionButton.Accept">
+        <item name="android:src">?attr/icActionAccept</item>
+        <item name="android:width">64dp</item>
+        <item name="android:padding">8dp</item>
+        <item name="android:contentDescription">@string/dialog_ok</item>
+    </style>
+    <style name="ActionButton.Back">
+        <item name="android:src">?attr/icActionBack</item>
+        <item name="android:width">48dp</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:contentDescription">@string/dialog_cancel</item>
+    </style>
+
     <style name="ActionButton.Overflow.Light" parent="Widget.AppCompat.Light.ActionButton.Overflow">
         <item name="android:minWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
     </style>
     <style name="ActionButton.Overflow.Dark" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="TextView" />
+    <style name="TextView.Dialog" />
+    <style name="TextView.Dialog.Title">
+        <item name="android:textAppearance">?android:textAppearanceLarge</item>
+        <item name="android:textColor">?android:textColorPrimary</item>
+        <item name="android:textSize">?attr/text_size_large</item>
+    </style>
+    <style name="TextView.Dialog.Subtitle">
+        <item name="android:textAppearance">?android:textAppearanceSmall</item>
+        <item name="android:textColor">?android:textColorSecondary</item>
+        <item name="android:textSize">?attr/text_size_small</item>
+    </style>
+    <style name="TextView.Dialog.Label">
+        <item name="android:textAppearance">?android:textAppearanceSmall</item>
+        <item name="android:textColor">?android:textColorPrimary</item>
+        <item name="android:textSize">?attr/text_size_small</item>
+    </style>
+    <style name="TextView.Dialog.Text">
+        <item name="android:textAppearance">?android:textAppearanceSmall</item>
+        <item name="android:textSize">?attr/text_size_small</item>
+    </style>
+    <style name="TextView.Dialog.Edit">
+        <item name="android:textAppearance">?android:textAppearanceSmall</item>
+        <item name="android:textSize">?attr/text_size_small</item>
+    </style>
+    <style name="TextView.Dialog.Check">
+        <item name="android:textAppearance">?android:textAppearanceSmall</item>
+        <item name="android:textSize">?attr/text_size_small</item>
+    </style>
+    <style name="TextView.Dialog.TextButton">
+        <item name="android:textAppearance">?android:textAppearanceSmall</item>
+        <item name="android:textSize">?attr/text_size_small</item>
+        <item name="android:textColor">?attr/text_accentColor</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
         <item name="android:minWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
     </style>

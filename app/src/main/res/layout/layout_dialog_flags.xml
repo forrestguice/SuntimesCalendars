@@ -27,12 +27,9 @@
         android:gravity="center_vertical" android:background="?attr/colorPrimary">
 
         <ImageButton android:id="@+id/back_button"
-            android:src="?attr/icActionBack"
-            android:background="?selectableItemBackground"
-            android:layout_width="48dp" android:layout_height="match_parent" android:minHeight="48dp"
+            style="@style/ActionButton.Back"
+            android:layout_width="48dp" android:layout_height="match_parent"
             android:layout_gravity="center_vertical"
-            android:paddingLeft="12dp" android:paddingStart="12dp"
-            android:paddingRight="12dp" android:paddingEnd="12dp"
             android:contentDescription="@string/dialog_cancel" />
 
         <LinearLayout
@@ -48,25 +45,20 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:text="@string/flag_dialog_msg"
-                android:textAppearance="?android:textAppearanceLarge"
-                android:textSize="?attr/text_size_large"
-                android:textColor="?android:textColorPrimary" />
+                style="@style/TextView.Dialog.Title" />
 
             <TextView
                 android:id="@+id/text_subtitle"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:text="@string/flag_dialog_msg"
-                android:textAppearance="?android:textAppearanceSmall"
-                android:textSize="?attr/text_size_small"
-                android:textColor="?android:textColorSecondary" />
+                style="@style/TextView.Dialog.Subtitle" />
 
         </LinearLayout>
 
         <ImageButton android:id="@+id/accept_button"
-            android:src="?attr/icActionAccept" android:background="?selectableItemBackground"
-            android:layout_width="64dp" android:layout_height="match_parent" android:minHeight="48dp"
-            android:padding="8dp"
+            style="@style/ActionButton.Accept"
+            android:layout_width="64dp" android:layout_height="match_parent"
             android:layout_gravity="center_vertical"
             android:contentDescription="@string/dialog_ok" />
 
@@ -74,6 +66,7 @@
 
     <TextView android:visibility="gone"
         android:id="@+id/text_debug"
+        style="@style/TextView.Dialog.Text"
         android:layout_width="match_parent" android:layout_height="wrap_content" />
 
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/eventsView"
@@ -88,15 +81,13 @@
         android:gravity="end">
 
         <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/help_button"
-            android:layout_width="48dp" android:layout_height="48dp"
+            style="@style/ActionButton.Help"
             android:layout_marginLeft="8dp" android:layout_marginRight="8dp"
-            android:layout_gravity="start|left|center_vertical"
-            android:src="?attr/icActionHelp" app:tint="?attr/text_accentColor"
-            android:contentDescription="@string/action_help"
-            android:background="?selectableItemBackground" />
+            android:layout_gravity="start|left|center_vertical" />
 
         <Button android:id="@+id/strings_button"
             style="@style/Widget.AppCompat.Button.Borderless.Colored"
+            android:textSize="?attr/text_size_small"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_gravity="end|right|center_vertical"
             android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
