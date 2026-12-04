@@ -45,6 +45,7 @@
     <style name="AppTheme.System" parent="AppTheme.System.Base">
         <item name="toolbarTheme">@style/ThemeOverlay.AppCompat.ActionBar</item>
         <item name="bottomSheetDialogTheme">@style/Theme.Design.Light.BottomSheetDialog</item>
+        <item name="actionOverflowButtonStyle">@style/ActionButton.Overflow.Light</item>
     </style>
     <style name="AppTheme.System.Small" parent="AppTheme.System">
         <item name="text_size_tiny">@dimen/smalltext_size_tiny</item>
@@ -157,6 +158,7 @@
         <item name="checkFavorite">@drawable/check_favorite_light</item>
         <item name="bottomSheetDialogTheme">@style/Theme.Design.Light.BottomSheetDialog</item>
         <item name="toolbarTheme">@style/ThemeOverlay.AppCompat.ActionBar</item>
+        <item name="actionOverflowButtonStyle">@style/ActionButton.Overflow.Light</item>
         <item name="text_size_tiny">@dimen/text_size_tiny</item>
         <item name="text_size_xsmall">@dimen/text_size_xsmall</item>
         <item name="text_size_small">@dimen/text_size_small</item>
@@ -277,6 +279,7 @@
         <item name="checkFavorite">@drawable/check_favorite_dark</item>
         <item name="bottomSheetDialogTheme">@style/Theme.Design.BottomSheetDialog</item>
         <item name="toolbarTheme">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
+        <item name="actionOverflowButtonStyle">@style/ActionButton.Overflow.Dark</item>
         <item name="text_size_tiny">@dimen/text_size_tiny</item>
         <item name="text_size_xsmall">@dimen/text_size_xsmall</item>
         <item name="text_size_small">@dimen/text_size_small</item>
@@ -380,6 +383,15 @@
     <style name="TooltipTextAppearance">
         <item name="android:textColor">?android:attr/textColorPrimary</item>
         <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="ActionButton.Overflow.Light" parent="Widget.AppCompat.Light.ActionButton.Overflow">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+    <style name="ActionButton.Overflow.Dark" parent="Widget.AppCompat.ActionButton.Overflow">
+        <item name="android:minWidth">48dp</item>
+        <item name="android:minHeight">48dp</item>
     </style>
 
 </resources>
