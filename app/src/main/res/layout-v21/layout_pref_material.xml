@@ -26,17 +26,14 @@
 
         <TextView android:id="@android:id/title"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:singleLine="true"
-            style="@style/TextView.Dialog.Title"
-            android:textSize="?attr/text_size_medium"
-            android:ellipsize="marquee" android:fadingEdge="horizontal"
+            style="@style/TextView.Preference.Title"
             tools:text="Title" />
 
         <TextView android:id="@android:id/summary"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_alignStart="@android:id/title"
             android:layout_below="@android:id/title"
-            style="@style/TextView.Dialog.Subtitle"
+            style="@style/TextView.Preference.Subtitle"
             android:maxLines="6"
             tools:text="Summary"/>
     </RelativeLayout>

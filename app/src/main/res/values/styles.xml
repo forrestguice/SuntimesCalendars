@@ -423,6 +423,23 @@
     </style>
 
     <style name="TextView" />
+
+    <style name="TextView.Preference" />
+    <style name="TextView.Preference.Title">
+        <item name="android:textAppearance">?android:textAppearanceMedium</item>
+        <item name="android:textColor">?android:textColorPrimary</item>
+        <item name="android:textSize">?attr/text_size_medium</item>
+        <item name="android:ellipsize">marquee</item>
+        <item name="android:fadingEdge">horizontal</item>
+        <item name="android:singleLine">true</item>
+    </style>
+    <style name="TextView.Preference.Subtitle">
+        <item name="android:textAppearance">?android:textAppearanceSmall</item>
+        <item name="android:textColor">?android:textColorSecondary</item>
+        <item name="android:textSize">?attr/text_size_small</item>
+        <item name="android:maxLines">4</item>
+    </style>
+
     <style name="TextView.Dialog" />
     <style name="TextView.Dialog.Title">
         <item name="android:textAppearance">?android:textAppearanceLarge</item>
