@@ -445,6 +445,7 @@
         <item name="android:textAppearance">?android:textAppearanceLarge</item>
         <item name="android:textColor">?android:textColorPrimary</item>
         <item name="android:textSize">?attr/text_size_large</item>
+        <item name="android:textStyle">bold</item>
     </style>
     <style name="TextView.Dialog.Subtitle">
         <item name="android:textAppearance">?android:textAppearanceSmall</item>
@@ -453,7 +454,6 @@
     </style>
     <style name="TextView.Dialog.Label">
         <item name="android:textAppearance">?android:textAppearanceSmall</item>
-        <item name="android:textColor">?android:textColorPrimary</item>
         <item name="android:textSize">?attr/text_size_small</item>
     </style>
     <style name="TextView.Dialog.Text">

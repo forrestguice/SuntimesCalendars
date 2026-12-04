@@ -74,7 +74,7 @@
             android:layout_width="wrap_content" android:layout_height="match_parent"
             android:clickable="true" android:focusable="true"
             android:gravity="center_vertical"
-            android:textAppearance="@style/TextView.Dialog.Label"
+            style="@style/TextView.Dialog.Label"
             android:text="@string/template_dialog_title_label" />
 
         <EditText android:id="@+id/edit_title"
@@ -98,7 +98,7 @@
             android:layout_width="wrap_content" android:layout_height="match_parent"
             android:gravity="center_vertical" android:layout_gravity="center_vertical"
             android:clickable="true" android:focusable="true"
-            android:textAppearance="@style/TextView.Dialog.Label"
+            style="@style/TextView.Dialog.Label"
             android:text="@string/template_dialog_location_label" />
 
         <EditText android:id="@+id/edit_location"
@@ -117,7 +117,7 @@
         android:clickable="true" android:focusable="true"
         android:layout_marginLeft="8dp" android:layout_marginRight="8dp"
         android:gravity="center_vertical"
-        android:textAppearance="@style/TextView.Dialog.Label"
+        style="@style/TextView.Dialog.Label"
         android:text="@string/template_dialog_desc_label" />
 
     <EditText android:id="@+id/edit_desc"
