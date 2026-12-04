@@ -53,6 +53,11 @@ android {
     {
         disable 'MissingTranslation'
     }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 }
 
 dependencies {
