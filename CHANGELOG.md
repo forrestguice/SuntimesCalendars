@@ -1,7 +1,8 @@
 ### ~
 
-### v0.7.1 (2026-11-30)
-* fixes bug "calendar buttons are smaller than minimum 48dp × 48dp touch target size (WCAG)" (#80).
+### v0.7.1 (2026-12-04)
+* fixes bug "calendar buttons are smaller than minimum touch target size (WCAG)" (#80).
+* fixes bug "overflow button is smaller than minimum touch target size (WCAG)" (#80).
 * misc ui; context menus and dialogs now highlight the corresponding calendar item.
 * adds translation to Italian (it) (contributed by McCio) (#78).
 
