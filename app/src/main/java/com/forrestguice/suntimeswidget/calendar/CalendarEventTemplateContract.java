@@ -26,6 +26,7 @@ package com.forrestguice.suntimeswidget.calendar;
  * content://[AUTHORITY]/templates                 .. get list of all calendars with templates (multiple rows (string-array))
  * content://[AUTHORITY]/template/[calendarName]   .. get template for given calendar (one row of template elements)
  * content://[AUTHORITY]/strings/[calendarName]    .. get template strings for given calendar (multiple rows (string-array))
+ * content://[AUTHORITY]/flags/[calendarName]      .. get template flags for given calendar (multiple rows (bool-array, string-array))
  *
  * The `template` and `strings` queries return an empty result if values are still undefined (defaults).
  */
@@ -33,8 +34,8 @@ public interface CalendarEventTemplateContract
 {
     String AUTHORITY = "com.forrestguice.suntimescalendars.template.provider";
     String READ_PERMISSION = "suntimes.permission.READ_CALCULATOR";
-    String VERSION_NAME = "v0.0.0";
-    int VERSION_CODE = 0;
+    String VERSION_NAME = "v0.0.1";
+    int VERSION_CODE = 1;
 
     /**
      * CONFIG
