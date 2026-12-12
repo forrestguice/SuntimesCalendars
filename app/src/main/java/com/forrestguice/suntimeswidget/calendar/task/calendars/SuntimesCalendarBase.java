@@ -27,6 +27,7 @@ import com.forrestguice.suntimeswidget.calendar.CalendarEventFlags;
 import com.forrestguice.suntimeswidget.calendar.CalendarEventStrings;
 import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarAdapter;
 import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarSettings;
+import com.forrestguice.suntimeswidget.calendar.TemplatePatternInterface;
 import com.forrestguice.suntimeswidget.calendar.TemplatePatterns;
 import com.forrestguice.suntimeswidget.calendar.task.SuntimesCalendar;
 import com.forrestguice.suntimeswidget.calendar.CalendarEventTemplate;
@@ -68,9 +69,9 @@ public abstract class SuntimesCalendarBase implements SuntimesCalendar
     public abstract CalendarEventTemplate defaultTemplate();
 
     @Override
-    public TemplatePatterns[] supportedPatterns()
+    public TemplatePatternInterface[] supportedPatterns()
     {
-        return new TemplatePatterns[] {
+        return new TemplatePatternInterface[] {
                 TemplatePatterns.pattern_event, TemplatePatterns.pattern_eZ, TemplatePatterns.pattern_eA, TemplatePatterns.pattern_eD, TemplatePatterns.pattern_eR, null,
                 TemplatePatterns.pattern_illum, TemplatePatterns.pattern_dist, null,
                 TemplatePatterns.pattern_loc, TemplatePatterns.pattern_lat, TemplatePatterns.pattern_lon, TemplatePatterns.pattern_lel, null,

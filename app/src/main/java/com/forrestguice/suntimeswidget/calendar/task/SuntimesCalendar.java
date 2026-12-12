@@ -27,6 +27,7 @@ import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarAdapter;
 import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarSettings;
 import com.forrestguice.suntimeswidget.calendar.CalendarEventTemplate;
 import com.forrestguice.suntimeswidget.calendar.CalendarEventFlags;
+import com.forrestguice.suntimeswidget.calendar.TemplatePatternInterface;
 import com.forrestguice.suntimeswidget.calendar.TemplatePatterns;
 
 /**
@@ -145,7 +146,7 @@ public interface SuntimesCalendar
     /**
      * @return array of supported TemplatePatterns
      */
-    TemplatePatterns[] supportedPatterns();
+    TemplatePatternInterface[] supportedPatterns();
 
     /**
      * @return default strings

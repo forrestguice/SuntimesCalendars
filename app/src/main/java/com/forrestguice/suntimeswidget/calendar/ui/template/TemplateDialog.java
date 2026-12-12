@@ -24,6 +24,8 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import com.forrestguice.suntimeswidget.calendar.TemplatePatternInterface;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -111,10 +113,10 @@ public class TemplateDialog extends BottomSheetDialogFragment
     /**
      * setSupportedPatterns
      */
-    public void setSupportedPatterns(TemplatePatterns... patterns) {
+    public void setSupportedPatterns(TemplatePatternInterface... patterns) {
         supportedPatterns = patterns;
     }
-    protected TemplatePatterns[] supportedPatterns = TemplatePatterns.values();
+    protected TemplatePatternInterface[] supportedPatterns = TemplatePatterns.values();
 
     /**
      * getResult

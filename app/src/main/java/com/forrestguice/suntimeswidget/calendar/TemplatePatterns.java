@@ -27,7 +27,7 @@ import com.forrestguice.suntimeswidget.calendar.task.SuntimesCalendar;
 /**
  * TemplatePatterns
  */
-public enum TemplatePatterns
+public enum TemplatePatterns implements TemplatePatternInterface
 {
     pattern_cal("%cal", R.string.help_pattern_cal),
     pattern_summary("%summary", R.string.help_pattern_summary),
@@ -61,6 +61,7 @@ public enum TemplatePatterns
         this.helpResource = helpResource;
     }
 
+    @Override
     public String getPattern() {
         return pattern;
     }
@@ -72,6 +73,8 @@ public enum TemplatePatterns
     public int getHelpResource() {
         return helpResource;
     }
+
+    @Override
     public String getHelpText(Context context) {
         return context.getString(helpResource);
     }
@@ -79,7 +82,7 @@ public enum TemplatePatterns
     public static String getAllHelpText(Context context) {
         return getPatternHelpText(context, TemplatePatterns.values());
     }
-    public static String getPatternHelpText(Context context, TemplatePatterns... patterns)
+    public static String getPatternHelpText(Context context, TemplatePatternInterface... patterns)
     {
         int c = 8;
         StringBuilder substitutionHelp = new StringBuilder();
@@ -87,7 +90,7 @@ public enum TemplatePatterns
         //substitutionHelp.append("<font face='monospace'>");
         for (int i=0; i<patterns.length; i++)
         {
-            TemplatePatterns p = patterns[i];
+            TemplatePatternInterface p = patterns[i];
             String pattern = ((p != null) ? p.getPattern() : null);
             if (pattern == null)
             {
