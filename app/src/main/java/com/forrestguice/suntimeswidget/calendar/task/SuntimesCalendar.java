@@ -31,12 +31,13 @@ import com.forrestguice.suntimeswidget.calendar.TemplatePatternInterface;
 import com.forrestguice.suntimeswidget.calendar.TemplatePatterns;
 
 /**
- * @version 0.2.0
+ * @version 0.2.2
  *
  * v0.1.0 initial version
  * v0.2.0 adds columns for default template; TEMPLATE_TITLE, TEMPLATE_DESCRIPTION, TEMPLATE_LOCATION, TEMPLATE_STRINGS
  *        adds QUERY_CALENDAR_TEMPLATE_STRINGS, QUERY_CALENDAR_TEMPLATE_FLAGS, QUERY_CALENDAR_TEMPLATE_FLAG_LABELS
  * v0.2.1 adds GROUPS
+ * v0.2.2 adds QUERY_CALENDAR_TEMPLATE_PATTERNS
  */
 @SuppressWarnings("Convert2Diamond")
 public interface SuntimesCalendar
@@ -53,6 +54,8 @@ public interface SuntimesCalendar
     String COLUMN_CALENDAR_TEMPLATE_STRINGS = "template_strings";           // String (template strings)
     String COLUMN_CALENDAR_TEMPLATE_FLAGS = "template_flags";               // bool as String (template flags)
     String COLUMN_CALENDAR_TEMPLATE_FLAG_LABELS = "template_flag_labels";   // String (flag labels)
+    String COLUMN_CALENDAR_TEMPLATE_PATTERNS = "template_patterns";         // String (template pattern)
+    String COLUMN_CALENDAR_TEMPLATE_PATTERN_HELP = "template_pattern_help"; // String (pattern help)
 
     String QUERY_CALENDAR_INFO = "calendarInfo";
     String[] QUERY_CALENDAR_INFO_PROJECTION = new String[] {
@@ -65,6 +68,9 @@ public interface SuntimesCalendar
 
     String QUERY_CALENDAR_TEMPLATE_FLAGS = "calendarTemplateFlags";
     String[] QUERY_CALENDAR_TEMPLATE_FLAGS_PROJECTION = new String[] { COLUMN_CALENDAR_TEMPLATE_FLAGS, COLUMN_CALENDAR_TEMPLATE_FLAG_LABELS };
+
+    String QUERY_CALENDAR_TEMPLATE_PATTERNS = "calendarTemplatePatterns";
+    String[] QUERY_CALENDAR_TEMPLATE_PATTERNS_PROJECTION = new String[] { COLUMN_CALENDAR_TEMPLATE_PATTERNS, COLUMN_CALENDAR_TEMPLATE_PATTERN_HELP };
 
     String QUERY_CALENDAR_CONTENT = "calendarContent";
 
