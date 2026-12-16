@@ -26,7 +26,8 @@ import android.util.Log;
 import com.forrestguice.suntimeswidget.calendar.task.SuntimesCalendar;
 import com.forrestguice.suntimeswidget.calendar.task.calendars.ContentProviderCalendar;
 
-@SuppressWarnings("Convert2Diamond")
+import java.lang.reflect.InvocationTargetException;
+
 public class SuntimesCalendarFactory
 {
     @Nullable
@@ -50,12 +51,16 @@ public class SuntimesCalendarFactory
                 }
 
             } else {
-                Class calendarClass = null;
+                Class<?> calendarClass;
                 try {
                     calendarClass = Class.forName(classRef);
-                    calendar = (SuntimesCalendar) calendarClass.newInstance();
+                    calendar = (SuntimesCalendar) calendarClass.getDeclaredConstructor().newInstance();
                     calendar.init(context, settings);
 
+                } catch (InvocationTargetException e) {
+                    Log.e(getClass().getSimpleName(), "Failed to createCalendar! " + e);
+                } catch (NoSuchMethodException e) {
+                    Log.e(getClass().getSimpleName(), "Failed to createCalendar! " + e);
                 } catch (ClassNotFoundException e) {
                     Log.e(getClass().getSimpleName(), "Failed to createCalendar! " + e);
                 } catch (IllegalAccessException e) {
