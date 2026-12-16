@@ -256,7 +256,7 @@ public class TemplatePreviewAdapter extends RecyclerView.Adapter<TemplatePreview
     /**
      * CalendarEntryPreviewItem
      */
-    protected static final class CalendarEntryPreviewItem
+    public static class CalendarEntryPreviewItem
     {
         public CalendarEntryPreviewItem(ContentValues values) {
             this.values = values;
@@ -374,7 +374,7 @@ public class TemplatePreviewAdapter extends RecyclerView.Adapter<TemplatePreview
      * TemplatePreviewItem
      */
     @Deprecated
-    protected static final class TemplatePreviewItem
+    public static class TemplatePreviewItem
     {
         public TemplatePreviewItem(SuntimesCalendar calendar, CalendarEventTemplate template, int eventIndex, String[] location, ContentValues values)
         {
