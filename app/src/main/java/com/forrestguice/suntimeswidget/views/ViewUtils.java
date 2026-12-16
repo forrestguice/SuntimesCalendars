@@ -112,7 +112,7 @@ public class ViewUtils
             FrameLayout layout = (FrameLayout) bottomSheet.findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (layout != null)
             {
-                BottomSheetBehavior behavior = BottomSheetBehavior.from(layout);
+                BottomSheetBehavior<?> behavior = BottomSheetBehavior.from(layout);
                 View divider1 = bottomSheet.findViewById(bottomViewResId);
                 if (divider1 != null)
                 {
