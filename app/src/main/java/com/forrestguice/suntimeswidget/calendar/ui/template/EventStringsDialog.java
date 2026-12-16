@@ -310,7 +310,7 @@ public class EventStringsDialog extends BottomSheetDialogFragment
             Context context = getActivity();
             SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, getCalendar()), getSettings());
             SuntimesCalendarSettings.clearPrefCalendarStrings(context, getCalendar());
-            setData(calendarObj.defaultStrings());
+            setData(calendarObj != null ? calendarObj.defaultStrings() : null);
             setModified(true);
             initAdapter(context);
 

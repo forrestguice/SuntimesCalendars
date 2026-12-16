@@ -307,7 +307,7 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
             Context context = getActivity();
             SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, getCalendar()), getSettings());
             SuntimesCalendarSettings.clearPrefCalendarFlags(context, getCalendar());
-            setData(calendarObj.defaultFlags());
+            setData(calendarObj != null ? calendarObj.defaultFlags() : null);
             setModified(true);
 
             dialog.dismiss();

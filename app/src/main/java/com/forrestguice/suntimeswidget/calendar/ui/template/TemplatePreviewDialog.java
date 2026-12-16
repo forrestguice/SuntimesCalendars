@@ -209,7 +209,9 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
             if (data == null)
             {
                 SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, getCalendar()), getSettings());
-                setTemplate(getSettings().loadPrefCalendarTemplate(context, getCalendar(), calendarObj.defaultTemplate()));
+                setTemplate(calendarObj != null
+                        ? getSettings().loadPrefCalendarTemplate(context, getCalendar(), calendarObj.defaultTemplate())
+                        : null);
             }
         }
         return data;

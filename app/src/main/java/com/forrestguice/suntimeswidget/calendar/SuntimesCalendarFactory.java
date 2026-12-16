@@ -30,8 +30,8 @@ import com.forrestguice.suntimeswidget.calendar.task.calendars.ContentProviderCa
 public class SuntimesCalendarFactory
 {
     @Nullable
-    public SuntimesCalendar createCalendar(Context context, @NonNull SuntimesCalendarDescriptor descriptor, @NonNull SuntimesCalendarSettings settings) {
-        return createCalendar(context, descriptor.calendarRef(), settings);
+    public SuntimesCalendar createCalendar(Context context, SuntimesCalendarDescriptor descriptor, @NonNull SuntimesCalendarSettings settings) {
+        return (descriptor != null ? createCalendar(context, descriptor.calendarRef(), settings) : null);
     }
 
     @Nullable

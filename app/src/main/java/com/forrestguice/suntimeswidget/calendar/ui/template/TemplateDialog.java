@@ -377,7 +377,7 @@ public class TemplateDialog extends BottomSheetDialogFragment
             Context context = getActivity();
             SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, getCalendar()), getSettings());
             SuntimesCalendarSettings.clearPrefCalendarTemplate(context, getCalendar());
-            setTemplate(calendarObj.defaultTemplate());
+            setTemplate(calendarObj != null ? calendarObj.defaultTemplate() : null);
             setModified(true);
 
             dialog.dismiss();
