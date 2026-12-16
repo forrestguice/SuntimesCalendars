@@ -243,9 +243,11 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
     public boolean initCalendar(@NonNull SuntimesCalendarSettings settings, @NonNull SuntimesCalendarAdapter adapter, @NonNull SuntimesCalendarTaskInterface task, @NonNull SuntimesCalendarTaskProgress progress0, @NonNull long[] window, @NonNull CalendarInitializer listener)
     {
         if (task.isCancelled()) {
+            Log.w(getClass().getSimpleName(), "initCalendar :: task isCancelled");
             return false;
         }
         if (!listener.onStarted()) {
+            Log.w(getClass().getSimpleName(), "initCalendar :: onStarted is false");
             return false;
         }
 
@@ -267,14 +269,16 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
 
                 int c = 0;
                 String progressTitle = context.getString(R.string.summarylist_format, calendarTitle, location[0]);
+
                 int totalProgress = (int)((window[1] - window[0]) / CHUNK_MILLIS);
                 long start = window[0];
                 for (long i = window[0]; i < window[1] && !task.isCancelled(); i += DAY_MILLIS)
                 {
-                    if ((i - start) > CHUNK_MILLIS)
+                    if (((i - start) > CHUNK_MILLIS) || ((i + DAY_MILLIS) > window[1]))
                     {
                         Cursor cursor = queryCursor(resolver, new long[] {start, i});
                         if (cursor == null) {
+                            Log.w(getClass().getSimpleName(), "initCalendar :: null cursor!");
                             return false;
                         }
 
@@ -296,7 +300,10 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
                 Log.e(getClass().getSimpleName(), lastError);
                 return false;
             }
-        } else return false;
+        } else {
+            Log.w(getClass().getSimpleName(), "initCalendar :: calendarID is -1");
+            return false;
+        }
     }
 
     @Nullable
