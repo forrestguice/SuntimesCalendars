@@ -129,7 +129,7 @@ public class EventStringsDialog extends BottomSheetDialogFragment
     @Override
     @NonNull
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        return new BottomSheetDialog(getContext(), getTheme());
+        return new BottomSheetDialog(requireContext(), getTheme());
     }
 
     @Override
