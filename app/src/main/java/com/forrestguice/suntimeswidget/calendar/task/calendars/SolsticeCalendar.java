@@ -54,7 +54,7 @@ public class SolsticeCalendar extends SuntimesCalendarBase implements SuntimesCa
     private final String[] displayStrings = new String[8];  // {spring, cross-spring, summer, cross-summer, fall, cross-fall, winter, cross-winter}
     private final String[] projection = new String[]
     {
-            CalculatorProviderContract.COLUMN_SEASON_VERNAL,          // 0
+            CalculatorProviderContract.COLUMN_SEASON_SPRING,          // 0
             CalculatorProviderContract.COLUMN_SEASON_CROSS_SPRING,    // 1
 
             CalculatorProviderContract.COLUMN_SEASON_SUMMER,          // 2
