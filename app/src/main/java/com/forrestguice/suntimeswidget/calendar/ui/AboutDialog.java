@@ -28,9 +28,10 @@ import android.os.Build;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.forrestguice.suntimeswidget.views.BottomSheetDialogFragmentBase;
 import androidx.core.content.ContextCompat;
 import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;
@@ -48,7 +49,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Locale;
 
-public class AboutDialog extends BottomSheetDialogFragment
+public class AboutDialog extends BottomSheetDialogFragmentBase
 {
     public static final String WEBSITE_URL = "https://forrestguice.github.io/SuntimesWidget/";
     public static final String PRIVACY_URL = "https://github.com/forrestguice/SuntimesCalendars/wiki/Privacy";

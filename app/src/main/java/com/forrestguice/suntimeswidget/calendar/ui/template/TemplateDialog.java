@@ -28,7 +28,7 @@ import androidx.annotation.Nullable;
 import com.forrestguice.suntimeswidget.calendar.TemplatePatternInterface;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.forrestguice.suntimeswidget.views.BottomSheetDialogFragmentBase;
 
 import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarSettingsFactory;
 import com.forrestguice.suntimeswidget.views.TooltipCompat;
@@ -57,7 +57,7 @@ import com.forrestguice.suntimeswidget.views.ViewUtils;
 
 import androidx.fragment.app.FragmentManager;
 
-public class TemplateDialog extends BottomSheetDialogFragment
+public class TemplateDialog extends BottomSheetDialogFragmentBase
 {
     public static final String DIALOGTAG_PREVIEW = "TemplateDialog_Preview";
     public static final String DIALOGTAG_STRINGS = "TemplateDialog_Strings";
@@ -67,7 +67,7 @@ public class TemplateDialog extends BottomSheetDialogFragment
     protected EditText edit_title, edit_desc, edit_location;
 
     public TemplateDialog() {
-        setArguments(new Bundle());
+        initArgs();
         setModified(false);
     }
 
@@ -75,10 +75,10 @@ public class TemplateDialog extends BottomSheetDialogFragment
      * setCalendar
      */
     public void setCalendar(String calendar) {
-        getArguments().putString(KEY_CALENDAR, calendar);
+        getArgs().putString(KEY_CALENDAR, calendar);
     }
     public String getCalendar() {
-        return getArguments().getString(KEY_CALENDAR);
+        return getArgs().getString(KEY_CALENDAR);
     }
     public static final String KEY_CALENDAR = "calendar";
 
@@ -86,10 +86,10 @@ public class TemplateDialog extends BottomSheetDialogFragment
      * isModified
      */
     public boolean isModified() {
-        return getArguments().getBoolean(KEY_MODIFIED, false);
+        return getArgs().getBoolean(KEY_MODIFIED, false);
     }
     public void setModified(boolean value) {
-        getArguments().putBoolean(KEY_MODIFIED, value);
+        getArgs().putBoolean(KEY_MODIFIED, value);
     }
     public static final String KEY_MODIFIED = "ismodified";
 
@@ -98,12 +98,12 @@ public class TemplateDialog extends BottomSheetDialogFragment
      */
     public void setTemplate(@Nullable CalendarEventTemplate template) {
         data = template;
-        getArguments().putParcelable(KEY_DATA, template);
+        getArgs().putParcelable(KEY_DATA, template);
     }
     @Nullable
     public CalendarEventTemplate getTemplate() {
         if (data == null) {
-            data = getArguments().getParcelable(KEY_DATA);
+            data = getArgs().getParcelable(KEY_DATA);
         }
         return data;
     }
@@ -129,10 +129,10 @@ public class TemplateDialog extends BottomSheetDialogFragment
      * setTheme
      */
     public void setThemeOverride(int themeResID) {
-        getArguments().putInt(KEY_DIALOGTHEME, themeResID);
+        getArgs().putInt(KEY_DIALOGTHEME, themeResID);
     }
     public int getThemeOverride() {
-        return getArguments().getInt(KEY_DIALOGTHEME, R.style.AppTheme_Dark);
+        return getArgs().getInt(KEY_DIALOGTHEME, R.style.AppTheme_Dark);
     }
     public static final String KEY_DIALOGTHEME = "themeResID";
 
@@ -460,7 +460,7 @@ public class TemplateDialog extends BottomSheetDialogFragment
     }
 
     @Override
-    public void onDismiss( DialogInterface dialog ) {
+    public void onDismiss( @NonNull DialogInterface dialog ) {
         super.onDismiss(dialog);
     }
 

@@ -23,9 +23,10 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.forrestguice.suntimeswidget.views.BottomSheetDialogFragmentBase;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import android.util.AttributeSet;
@@ -41,7 +42,7 @@ import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarDescriptor;
 import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarSettings;
 import com.forrestguice.suntimeswidget.views.ViewUtils;
 
-public class ReminderDialog extends BottomSheetDialogFragment
+public class ReminderDialog extends BottomSheetDialogFragmentBase
 {
     protected TextView text_title;
     protected RecyclerView card_view;
@@ -50,7 +51,7 @@ public class ReminderDialog extends BottomSheetDialogFragment
     protected ImageButton button_accept;
 
     public ReminderDialog() {
-        setArguments(new Bundle());
+        initArgs();
         setModified(false);
     }
 
@@ -58,10 +59,10 @@ public class ReminderDialog extends BottomSheetDialogFragment
      * setCalendar
      */
     public void setCalendar(String calendar) {
-        getArguments().putString(KEY_CALENDAR, calendar);
+        getArgs().putString(KEY_CALENDAR, calendar);
     }
     public String getCalendar() {
-        return getArguments().getString(KEY_CALENDAR);
+        return getArgs().getString(KEY_CALENDAR);
     }
     public static final String KEY_CALENDAR = "calendar";
 
@@ -69,10 +70,10 @@ public class ReminderDialog extends BottomSheetDialogFragment
      * isModified
      */
     public boolean isModified() {
-        return getArguments().getBoolean(KEY_MODIFIED);
+        return getArgs().getBoolean(KEY_MODIFIED);
     }
     public void setModified(boolean value) {
-        getArguments().putBoolean(KEY_MODIFIED, value);
+        getArgs().putBoolean(KEY_MODIFIED, value);
         if (isAdded())
         {
             if (button_accept != null) {
@@ -86,10 +87,10 @@ public class ReminderDialog extends BottomSheetDialogFragment
      * setTheme
      */
     public void setThemeOverride(int themeResID) {
-        getArguments().putInt(KEY_DIALOGTHEME, themeResID);
+        getArgs().putInt(KEY_DIALOGTHEME, themeResID);
     }
     public int getThemeOverride() {
-        return getArguments().getInt(KEY_DIALOGTHEME, R.style.AppTheme_Dark);
+        return getArgs().getInt(KEY_DIALOGTHEME, R.style.AppTheme_Dark);
     }
     public static final String KEY_DIALOGTHEME = "themeResID";
 
@@ -271,7 +272,7 @@ public class ReminderDialog extends BottomSheetDialogFragment
     }
 
     @Override
-    public void onDismiss( DialogInterface dialog )
+    public void onDismiss( @NonNull DialogInterface dialog )
     {
         super.onDismiss(dialog);
         if (dialogListener != null) {

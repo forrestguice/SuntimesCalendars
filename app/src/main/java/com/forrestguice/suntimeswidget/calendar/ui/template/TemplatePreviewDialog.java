@@ -26,9 +26,10 @@ import android.net.Uri;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.forrestguice.suntimeswidget.views.BottomSheetDialogFragmentBase;
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.appcompat.widget.PopupMenu;
@@ -65,7 +66,7 @@ import static com.forrestguice.suntimeswidget.calculator.core.CalculatorProvider
 import static com.forrestguice.suntimeswidget.calculator.core.CalculatorProviderContract.COLUMN_CONFIG_LOCATION;
 import static com.forrestguice.suntimeswidget.calculator.core.CalculatorProviderContract.COLUMN_CONFIG_LONGITUDE;
 
-public class TemplatePreviewDialog extends BottomSheetDialogFragment
+public class TemplatePreviewDialog extends BottomSheetDialogFragmentBase
 {
     public static final String DIALOGTAG_HELP = "TemplateDialog_Help";
 
@@ -76,17 +77,17 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
     protected ProgressBar progress;
 
     public TemplatePreviewDialog() {
-        setArguments(new Bundle());
+        initArgs();
     }
 
     /**
      * setCalendar
      */
     public void setCalendar(String calendar) {
-        getArguments().putString(KEY_CALENDAR, calendar);
+        getArgs().putString(KEY_CALENDAR, calendar);
     }
     public String getCalendar() {
-        return getArguments().getString(KEY_CALENDAR);
+        return getArgs().getString(KEY_CALENDAR);
     }
     public static final String KEY_CALENDAR = "calendar";
 
@@ -94,10 +95,10 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
      * setLocation
      */
     private void setLocation(String[] value) {
-        getArguments().putStringArray(KEY_LOCATION, value);
+        getArgs().putStringArray(KEY_LOCATION, value);
     }
     public String[] getLocation() {
-        return getArguments().getStringArray(KEY_LOCATION);
+        return getArgs().getStringArray(KEY_LOCATION);
     }
     public static final String KEY_LOCATION = "location";
 
@@ -105,10 +106,10 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
      * setShowAddButton
      */
     public void setShowAddButton(boolean value) {
-        getArguments().putBoolean(KEY_SHOW_ADD_BUTTON, value);
+        getArgs().putBoolean(KEY_SHOW_ADD_BUTTON, value);
     }
     public boolean showAddButton() {
-        return getArguments().getBoolean(KEY_SHOW_ADD_BUTTON, false);
+        return getArgs().getBoolean(KEY_SHOW_ADD_BUTTON, false);
     }
     public static final String KEY_SHOW_ADD_BUTTON = "show_add_button";
 
@@ -116,10 +117,10 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
      * setShowMenuButton
      */
     public void setShowMenuButton(boolean value) {
-        getArguments().putBoolean(KEY_SHOW_MENU_BUTTON, value);
+        getArgs().putBoolean(KEY_SHOW_MENU_BUTTON, value);
     }
     public boolean showMenuButton() {
-        return getArguments().getBoolean(KEY_SHOW_MENU_BUTTON, false);
+        return getArgs().getBoolean(KEY_SHOW_MENU_BUTTON, false);
     }
     public static final String KEY_SHOW_MENU_BUTTON = "show_menu_button";
 
@@ -127,10 +128,10 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
      * setShowSubtitle
      */
     public void setShowSubtitle(boolean value) {
-        getArguments().putBoolean(KEY_SHOW_SUBTITLE, value);
+        getArgs().putBoolean(KEY_SHOW_SUBTITLE, value);
     }
     public boolean showSubtitle() {
-        return getArguments().getBoolean(KEY_SHOW_SUBTITLE, true);
+        return getArgs().getBoolean(KEY_SHOW_SUBTITLE, true);
     }
     public static final String KEY_SHOW_SUBTITLE = "show_subtitle";
 
@@ -138,10 +139,10 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
      * setShowHelpButton
      */
     public void setShowHelpButton(boolean value) {
-        getArguments().putBoolean(KEY_SHOW_HELP_BUTTON, value);
+        getArgs().putBoolean(KEY_SHOW_HELP_BUTTON, value);
     }
     public boolean showHelpButton() {
-        return getArguments().getBoolean(KEY_SHOW_HELP_BUTTON, true);
+        return getArgs().getBoolean(KEY_SHOW_HELP_BUTTON, true);
     }
     public static final String KEY_SHOW_HELP_BUTTON = "show_help_button";
 
@@ -199,13 +200,13 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
      */
     public void setTemplate(@Nullable CalendarEventTemplate template) {
         data = template;
-        getArguments().putParcelable(KEY_DATA, template);
+        getArgs().putParcelable(KEY_DATA, template);
     }
     @Nullable
     public CalendarEventTemplate getTemplate(Context context) {
         if (data == null)
         {
-            data = getArguments().getParcelable(KEY_DATA);
+            data = getArgs().getParcelable(KEY_DATA);
             if (data == null)
             {
                 SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, getCalendar()), getSettings());
@@ -223,10 +224,10 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
      * setTheme
      */
     public void setThemeOverride(int themeResID) {
-        getArguments().putInt(KEY_DIALOGTHEME, themeResID);
+        getArgs().putInt(KEY_DIALOGTHEME, themeResID);
     }
     public int getThemeOverride() {
-        return getArguments().getInt(KEY_DIALOGTHEME, R.style.AppTheme_Dark);
+        return getArgs().getInt(KEY_DIALOGTHEME, R.style.AppTheme_Dark);
     }
     public static final String KEY_DIALOGTHEME = "themeResID";
 
@@ -240,10 +241,10 @@ public class TemplatePreviewDialog extends BottomSheetDialogFragment
      * showProgress
      */
     public boolean showProgress() {
-        return getArguments().getBoolean(KEY_SHOWPROGRESS, false);
+        return getArgs().getBoolean(KEY_SHOWPROGRESS, false);
     }
     public void setShowProgress(boolean value) {
-        getArguments().putBoolean(KEY_SHOWPROGRESS, value);
+        getArgs().putBoolean(KEY_SHOWPROGRESS, value);
         Log.d("DEBUG", "setShowProgress: " + value);
         if (isAdded()) {
             updateViews(getActivity());
