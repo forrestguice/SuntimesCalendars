@@ -206,7 +206,7 @@ public class EventStringsDialog extends BottomSheetDialogFragmentBase
         {
             SuntimesCalendarDescriptor descriptor = SuntimesCalendarDescriptor.getDescriptor(context, calendar);
             if (text_dialog_title != null) {
-                text_dialog_title.setText(descriptor.calendarTitle());
+                text_dialog_title.setText(descriptor != null ? descriptor.calendarTitle() : calendar);
             }
 
             CalendarEventStrings data = getData();

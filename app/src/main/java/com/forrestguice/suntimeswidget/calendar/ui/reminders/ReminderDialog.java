@@ -151,7 +151,7 @@ public class ReminderDialog extends BottomSheetDialogFragmentBase
         {
             SuntimesCalendarDescriptor descriptor = SuntimesCalendarDescriptor.getDescriptor(context, calendar);
             if (text_title != null) {
-                text_title.setText(descriptor.calendarTitle());
+                text_title.setText(descriptor != null ? descriptor.calendarTitle() : calendar);
             }
 
         } else {

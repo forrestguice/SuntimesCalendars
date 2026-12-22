@@ -25,6 +25,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.forrestguice.suntimeswidget.calendar.CalendarEventStrings;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.forrestguice.suntimeswidget.views.BottomSheetDialogFragmentBase;
@@ -211,7 +212,7 @@ public class EventFlagsDialog extends BottomSheetDialogFragmentBase
         {
             SuntimesCalendarDescriptor descriptor = SuntimesCalendarDescriptor.getDescriptor(context, calendar);
             if (text_dialog_title != null) {
-                text_dialog_title.setText(descriptor.calendarTitle());
+                text_dialog_title.setText(descriptor != null ? descriptor.calendarTitle() : calendar);
             }
 
         } else {
@@ -338,11 +339,12 @@ public class EventFlagsDialog extends BottomSheetDialogFragmentBase
         Context context = getActivity();
         String calendar = getCalendar();
         SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, calendar), getSettings());
+        CalendarEventStrings defaultStrings = (calendarObj != null ? calendarObj.defaultStrings() : null);
 
         EventStringsDialog dialog = new EventStringsDialog();
         dialog.setCalendar(getCalendar());
         dialog.setSettings(getSettings());
-        dialog.setData(SuntimesCalendarSettings.loadPrefCalendarStrings(context, calendar, calendarObj.defaultStrings()));
+        dialog.setData(SuntimesCalendarSettings.loadPrefCalendarStrings(context, calendar, defaultStrings));
         dialog.setDialogListener(stringsDialogListener);
         dialog.show(getChildFragmentManager(), DIALOGTAG_STRINGS);
     }
