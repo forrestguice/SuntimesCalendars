@@ -3,6 +3,7 @@ Provides calendar events for the solstices, equinoxes, twilight periods (astrono
 This add-on for Suntimes provides events to your Calendar app. It can also can save events to .ics for use in other apps. It depends on <a href="https://f-droid.org/en/packages/com.forrestguice.suntimeswidget/">Suntimes v0.10.3</a> or later.
 
 The following permissions are required:
-* <small><u>WRITE_SYNC_SETTINGS</u></small> is used to create and add custom calendars to the Calendar app.
-* <small><u>WRITE_CALENDAR</u></small> is used to populate custom calendars with events.
-* <small><u>suntimes.permission.READ_CALCULATOR</u></small> is used to read data from the Suntimes provider.
+
+* <u>WRITE SYNC SETTINGS</u> is used to create and add custom calendars to the Calendar app.
+* <u>WRITE CALENDAR</u> is used to populate custom calendars with events.
+* <u>READ CALCULATOR</u> is used to read data from the Suntimes provider.

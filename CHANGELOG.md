@@ -1,5 +1,13 @@
 ### ~
 
+### v0.7.1 (2026-12-22)
+* fixes bug "addon calendars are not listed"; Android 11+ (api30+).
+* fixes bug "addon calendar 'template preview' and 'event strings' are blank".
+* fixes bug "addon calendars are missing events for the final week of the calendar window".
+* fixes bug "buttons are smaller than minimum touch target size (WCAG)" (#80).
+* misc ui; context menus and dialogs now highlight the corresponding calendar item.
+* adds translation to Italian (it) (contributed by McCio) (#78).
+
 ### v0.7.0 (2026-09-07)
 * adds support for saving calendars to .ics.
 * adds "template preview" dialog.
