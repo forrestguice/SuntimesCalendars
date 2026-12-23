@@ -24,9 +24,11 @@ import android.os.Bundle;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import com.forrestguice.suntimeswidget.calendar.CalendarEventStrings;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.forrestguice.suntimeswidget.views.BottomSheetDialogFragmentBase;
 
 import androidx.fragment.app.FragmentManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -54,7 +56,7 @@ import com.forrestguice.suntimeswidget.calendar.ui.HelpDialog;
 import com.forrestguice.suntimeswidget.views.Toast;
 import com.forrestguice.suntimeswidget.views.ViewUtils;
 
-public class EventFlagsDialog extends BottomSheetDialogFragment
+public class EventFlagsDialog extends BottomSheetDialogFragmentBase
 {
     public static final String DIALOGTAG_STRINGS = "FlagsDialog_Strings";
     public static final String DIALOGTAG_HELP = "FlagsDialog_Help";
@@ -65,7 +67,7 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
     protected EventFlagsAdapter card_adapter;
 
     public EventFlagsDialog() {
-        setArguments(new Bundle());
+        initArgs();
         setModified(false);
     }
 
@@ -73,10 +75,10 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
      * setCalendar
      */
     public void setCalendar(String calendar) {
-        getArguments().putString(KEY_CALENDAR, calendar);
+        getArgs().putString(KEY_CALENDAR, calendar);
     }
     public String getCalendar() {
-        return getArguments().getString(KEY_CALENDAR);
+        return getArgs().getString(KEY_CALENDAR);
     }
     public static final String KEY_CALENDAR = "calendar";
 
@@ -84,10 +86,10 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
      * isModified
      */
     public boolean isModified() {
-        return getArguments().getBoolean(KEY_MODIFIED, false);
+        return getArgs().getBoolean(KEY_MODIFIED, false);
     }
     public void setModified(boolean value) {
-        getArguments().putBoolean(KEY_MODIFIED, value);
+        getArgs().putBoolean(KEY_MODIFIED, value);
     }
     public static final String KEY_MODIFIED = "ismodified";
 
@@ -96,12 +98,12 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
      */
     public void setData(@Nullable CalendarEventFlags events) {
         data = events;
-        getArguments().putParcelable(KEY_DATA, events);
+        getArgs().putParcelable(KEY_DATA, events);
     }
     @Nullable
     public CalendarEventFlags getData() {
         if (data == null) {
-            data = getArguments().getParcelable(KEY_DATA);
+            data = getArgs().getParcelable(KEY_DATA);
         }
         return data;
     }
@@ -119,17 +121,17 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
      * setTheme
      */
     public void setThemeOverride(int themeResID) {
-        getArguments().putInt(KEY_DIALOGTHEME, themeResID);
+        getArgs().putInt(KEY_DIALOGTHEME, themeResID);
     }
     public int getThemeOverride() {
-        return getArguments().getInt(KEY_DIALOGTHEME, R.style.AppTheme_Dark);
+        return getArgs().getInt(KEY_DIALOGTHEME, R.style.AppTheme_Dark);
     }
     public static final String KEY_DIALOGTHEME = "themeResID";
 
     @Override
     @NonNull
     public Dialog onCreateDialog(Bundle savedInstanceState) {
-        return new BottomSheetDialog(getContext(), getTheme());
+        return new BottomSheetDialog(requireContext(), getTheme());
     }
 
     @Override
@@ -210,7 +212,7 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
         {
             SuntimesCalendarDescriptor descriptor = SuntimesCalendarDescriptor.getDescriptor(context, calendar);
             if (text_dialog_title != null) {
-                text_dialog_title.setText(descriptor.calendarTitle());
+                text_dialog_title.setText(descriptor != null ? descriptor.calendarTitle() : calendar);
             }
 
         } else {
@@ -246,7 +248,7 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
             BottomSheetDialog bottomSheet = (BottomSheetDialog) dialog;
             FrameLayout layout = (FrameLayout) bottomSheet.findViewById(com.google.android.material.R.id.design_bottom_sheet);
             if (layout != null) {
-                BottomSheetBehavior behavior = BottomSheetBehavior.from(layout);
+                BottomSheetBehavior<?> behavior = BottomSheetBehavior.from(layout);
                 behavior.setHideable(false);
                 behavior.setSkipCollapsed(false);
                 ViewUtils.disableTouchOutsideBehavior(bottomSheet);
@@ -307,7 +309,7 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
             Context context = getActivity();
             SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, getCalendar()), getSettings());
             SuntimesCalendarSettings.clearPrefCalendarFlags(context, getCalendar());
-            setData(calendarObj.defaultFlags());
+            setData(calendarObj != null ? calendarObj.defaultFlags() : null);
             setModified(true);
 
             dialog.dismiss();
@@ -337,11 +339,12 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
         Context context = getActivity();
         String calendar = getCalendar();
         SuntimesCalendar calendarObj = new SuntimesCalendarFactory().createCalendar(context, SuntimesCalendarDescriptor.getDescriptor(context, calendar), getSettings());
+        CalendarEventStrings defaultStrings = (calendarObj != null ? calendarObj.defaultStrings() : null);
 
         EventStringsDialog dialog = new EventStringsDialog();
         dialog.setCalendar(getCalendar());
         dialog.setSettings(getSettings());
-        dialog.setData(SuntimesCalendarSettings.loadPrefCalendarStrings(context, calendar, calendarObj.defaultStrings()));
+        dialog.setData(SuntimesCalendarSettings.loadPrefCalendarStrings(context, calendar, defaultStrings));
         dialog.setDialogListener(stringsDialogListener);
         dialog.show(getChildFragmentManager(), DIALOGTAG_STRINGS);
     }
@@ -376,7 +379,7 @@ public class EventFlagsDialog extends BottomSheetDialogFragment
     }
 
     @Override
-    public void onDismiss( DialogInterface dialog ) {
+    public void onDismiss( @NonNull DialogInterface dialog ) {
         super.onDismiss(dialog);
     }
 

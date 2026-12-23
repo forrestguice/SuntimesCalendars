@@ -22,9 +22,10 @@ import android.content.DialogInterface;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
+import com.forrestguice.suntimeswidget.views.BottomSheetDialogFragmentBase;
 import androidx.appcompat.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -36,7 +37,7 @@ import android.widget.TextView;
 import com.forrestguice.suntimescalendars.R;
 import com.forrestguice.suntimeswidget.views.ViewUtils;
 
-public class HelpDialog extends BottomSheetDialogFragment
+public class HelpDialog extends BottomSheetDialogFragmentBase
 {
     public static final String KEY_HELPTEXT = "helpText";
     public static final String KEY_DIALOGTHEME = "themeResID";
@@ -48,7 +49,7 @@ public class HelpDialog extends BottomSheetDialogFragment
 
     public HelpDialog() {
         super();
-        setArguments(new Bundle());
+        initArgs();
     }
 
     private TextView txtView;
@@ -69,10 +70,10 @@ public class HelpDialog extends BottomSheetDialogFragment
     }
 
     public boolean showDefaultsButton() {
-        return getArguments().getBoolean(KEY_SHOW_RESTORE_DEFAULTS, false);
+        return getArgs().getBoolean(KEY_SHOW_RESTORE_DEFAULTS, false);
     }
     public void setShowDefaultsButton(boolean value) {
-        getArguments().putBoolean(KEY_SHOW_RESTORE_DEFAULTS, value);
+        getArgs().putBoolean(KEY_SHOW_RESTORE_DEFAULTS, value);
     }
     public static final String KEY_SHOW_RESTORE_DEFAULTS = "showRestoreDefaults";
 

@@ -12,12 +12,14 @@
         <TextView android:id="@+id/text_month"
             android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
             android:layout_gravity="end"
+            style="@style/TextView.Dialog.Text"
             android:textStyle="bold" android:textSize="?attr/text_size_medium"
             tools:text="March" />
 
         <TextView android:id="@+id/text_day"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_gravity="end"
+            style="@style/TextView.Dialog.Text"
             android:textStyle="bold" android:textSize="?attr/text_size_medium"
             tools:text="1" />
 

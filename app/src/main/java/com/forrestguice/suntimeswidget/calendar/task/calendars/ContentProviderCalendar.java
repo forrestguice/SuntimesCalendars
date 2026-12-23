@@ -33,6 +33,8 @@ import com.forrestguice.suntimeswidget.calendar.CalendarEventFlags;
 import com.forrestguice.suntimeswidget.calendar.CalendarEventStrings;
 import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarAdapter;
 import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarSettings;
+import com.forrestguice.suntimeswidget.calendar.TemplatePatternInterface;
+import com.forrestguice.suntimeswidget.calendar.TemplatePatterns;
 import com.forrestguice.suntimeswidget.calendar.task.CalendarGroups;
 import com.forrestguice.suntimeswidget.calendar.task.SuntimesCalendar;
 import com.forrestguice.suntimeswidget.calendar.task.SuntimesCalendarTaskInterface;
@@ -40,7 +42,12 @@ import com.forrestguice.suntimeswidget.calendar.task.SuntimesCalendarTaskProgres
 import com.forrestguice.suntimeswidget.calendar.CalendarEventTemplate;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Acts as a ContentProvider -> SuntimesCalendar bridge; the constructor accepts a URI pointing to
@@ -64,6 +71,9 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
     protected CalendarEventStrings defaultStrings = new CalendarEventStrings();
     protected CalendarEventFlags defaultFlags = new CalendarEventFlags();
     protected CalendarEventStrings defaultFlagLabels = new CalendarEventStrings();
+
+    protected final List<String> templatePatterns = new ArrayList<>();
+    protected final List<String> templatePatternHelp = new ArrayList<>();
 
     public ContentProviderCalendar(String uriString)
     {
@@ -112,6 +122,7 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
         queryCalendarInfo();
         queryCalendarTemplateStrings();
         queryCalendarTemplateFlags();
+        queryCalendarTemplatePatterns();
         calendarDesc = null;
         calendarColor = (calenderName != null ? settings.loadPrefCalendarColor(context, calendarName()) : calendarColor);
         defaultCalendarTitle = calendarTitle;
@@ -197,13 +208,46 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
         }
     }
 
+    protected void queryCalendarTemplatePatterns() throws SecurityException
+    {
+        Context context = contextRef.get();
+        ContentResolver resolver = (context == null ? null : context.getContentResolver());
+        if (resolver != null)
+        {
+            Uri uri = Uri.parse(contentUri + SuntimesCalendar.QUERY_CALENDAR_TEMPLATE_PATTERNS);
+            Cursor cursor = resolver.query(uri, SuntimesCalendar.QUERY_CALENDAR_TEMPLATE_PATTERNS_PROJECTION, null, null, null);
+            if (cursor != null)
+            {
+                templatePatterns.clear();
+                templatePatternHelp.clear();
+
+                cursor.moveToFirst();
+                while (!cursor.isAfterLast())
+                {
+                    int i_pattern = cursor.getColumnIndex(COLUMN_CALENDAR_TEMPLATE_PATTERNS);
+                    int i_help = cursor.getColumnIndex(COLUMN_CALENDAR_TEMPLATE_PATTERN_HELP);
+
+                    String pattern = ((i_pattern >= 0) ? cursor.getString(i_pattern) : null);
+                    String help = ((i_help >= 0) ? cursor.getString(i_help) : null);
+                    templatePatterns.add(pattern);
+                    templatePatternHelp.add(help);
+
+                    cursor.moveToNext();
+                }
+                cursor.close();
+            }
+        }
+    }
+
     @Override
     public boolean initCalendar(@NonNull SuntimesCalendarSettings settings, @NonNull SuntimesCalendarAdapter adapter, @NonNull SuntimesCalendarTaskInterface task, @NonNull SuntimesCalendarTaskProgress progress0, @NonNull long[] window, @NonNull CalendarInitializer listener)
     {
         if (task.isCancelled()) {
+            Log.w(getClass().getSimpleName(), "initCalendar :: task isCancelled");
             return false;
         }
         if (!listener.onStarted()) {
+            Log.w(getClass().getSimpleName(), "initCalendar :: onStarted is false");
             return false;
         }
 
@@ -225,14 +269,16 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
 
                 int c = 0;
                 String progressTitle = context.getString(R.string.summarylist_format, calendarTitle, location[0]);
+
                 int totalProgress = (int)((window[1] - window[0]) / CHUNK_MILLIS);
                 long start = window[0];
                 for (long i = window[0]; i < window[1] && !task.isCancelled(); i += DAY_MILLIS)
                 {
-                    if ((i - start) > CHUNK_MILLIS)
+                    if (((i - start) > CHUNK_MILLIS) || ((i + DAY_MILLIS) > window[1]))
                     {
                         Cursor cursor = queryCursor(resolver, new long[] {start, i});
                         if (cursor == null) {
+                            Log.w(getClass().getSimpleName(), "initCalendar :: null cursor!");
                             return false;
                         }
 
@@ -254,7 +300,10 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
                 Log.e(getClass().getSimpleName(), lastError);
                 return false;
             }
-        } else return false;
+        } else {
+            Log.w(getClass().getSimpleName(), "initCalendar :: calendarID is -1");
+            return false;
+        }
     }
 
     @Nullable
@@ -300,6 +349,52 @@ public class ContentProviderCalendar extends SuntimesCalendarBase implements Sun
         }
         cursor.close();
         return eventValues;
+    }
+
+    protected Map<String, String> defaultPatterns = null;
+
+    @Override
+    public TemplatePatternInterface[] supportedPatterns()
+    {
+        if (defaultPatterns == null)
+        {
+            defaultPatterns = new HashMap<>();
+            Context context = contextRef.get();
+            if (context != null) {
+                for (TemplatePatternInterface pattern : TemplatePatterns.values()) {
+                    if (pattern != null) {
+                        defaultPatterns.put(pattern.getPattern(), pattern.getHelpText(context));    // collect default patterns (lazy init)
+                    }
+                }
+            }
+        }
+
+        List<TemplatePatternInterface> patterns = new ArrayList<>();
+        for (int i=0; i<templatePatterns.size(); i++)
+        {
+            String pattern = templatePatterns.get(i);
+            String help = templatePatternHelp.get(i);
+            if (help == null || help.trim().isEmpty()) {
+                help = defaultPatterns.get(pattern);    // addons can include default patterns, override the help text, or leave it blank to show default help
+            }
+            patterns.add(createPattern(pattern, help));
+        }
+        return patterns.toArray(new TemplatePatternInterface[0]);
+    }
+
+    protected TemplatePatternInterface createPattern(String pattern, String help)
+    {
+        return new TemplatePatternInterface() {
+            @Override
+            public String getPattern() {
+                return pattern;
+            }
+
+            @Override
+            public String getHelpText(Context context) {
+                return help;
+            }
+        };
     }
 
     @Override

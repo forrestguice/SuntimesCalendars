@@ -10,12 +10,9 @@
         android:gravity="center_vertical" android:background="?attr/colorPrimary">
 
         <ImageButton android:id="@+id/back_button"
-            android:src="?attr/icActionBack"
-            android:background="?selectableItemBackground"
+            style="@style/ActionButton.Back"
             android:layout_width="48dp" android:layout_height="64dp"
             android:layout_gravity="center_vertical"
-            android:paddingLeft="12dp" android:paddingStart="12dp"
-            android:paddingRight="12dp" android:paddingEnd="12dp"
             android:contentDescription="@string/dialog_cancel" />
 
         <LinearLayout
@@ -31,22 +28,19 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
                 android:text="@string/template_dialog_msg"
-                android:textAppearance="?android:textAppearanceLarge"
-                android:textSize="?attr/text_size_large"
-                android:textColor="?android:textColorPrimary" />
+                style="@style/TextView.Dialog.Title" />
 
             <TextView
                 android:id="@+id/text_subtitle"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:text="@string/template_dialog_msg1"
-                android:textAppearance="?android:textAppearanceSmall"
-                android:textSize="?attr/text_size_small"
-                android:textColor="?android:textColorSecondary" />
+                style="@style/TextView.Dialog.Subtitle" />
 
         </LinearLayout>
 
         <CheckBox android:id="@+id/add_check" android:visibility="visible"
+            style="@style/TextView.Dialog.Check"
             android:src="?attr/icActionCalendarAdd"
             android:layout_width="wrap_content" android:layout_height="match_parent"
             android:layout_gravity="center_vertical" android:gravity="center"
@@ -60,15 +54,15 @@
             android:contentDescription="@string/action_addCalendar" />-->
 
         <ImageButton android:id="@+id/help_button" android:visibility="gone"
-            android:src="?attr/icActionHelp" android:background="?selectableItemBackground"
+            android:src="?attr/icActionHelp" style="@style/ActionButton"
             android:layout_width="48dp" android:layout_height="match_parent"
             android:padding="8dp"
             android:layout_gravity="center_vertical"
             android:contentDescription="@string/action_help" />
 
         <ImageButton android:id="@+id/menu_button"
-            style="@android:style/Widget.DeviceDefault.ActionButton.Overflow"
-            android:layout_width="64dp" android:layout_height="match_parent" android:minHeight="48dp"
+            style="?attr/actionOverflowButtonStyle"
+            android:layout_width="64dp" android:layout_height="match_parent"
             android:padding="8dp"
             android:layout_gravity="center_vertical"
             android:contentDescription="@string/configLabel_options" />
@@ -91,6 +85,7 @@
         android:paddingLeft="8dp" android:paddingRight="8dp"
         android:paddingTop="4dp" android:paddingBottom="4dp"
         android:layout_marginTop="4dp"
+        style="@style/TextView.Dialog.Text"
         android:background="?attr/dialogBackgroundAlt"
         android:text="@string/template_preview_warning" />
 

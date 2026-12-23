@@ -95,6 +95,10 @@
 
     <queries>
         <package android:name="${suntimesApplicationId}" />    <!-- package visibility api 30+ -->
+        <intent>
+            <action android:name="suntimes.action.ADD_CALENDAR" />
+            <category android:name="suntimes.SUNTIMES_CALENDAR" />
+        </intent>
     </queries>
 
 </manifest>

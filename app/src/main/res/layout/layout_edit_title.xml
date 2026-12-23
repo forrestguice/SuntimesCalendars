@@ -10,12 +10,12 @@
         android:layout_width="0dp" android:layout_height="match_parent"
         android:layout_weight="1"
         android:hint="@string/title_dialog_msg"
-        android:textSize="?attr/text_size_large"
+        style="@style/TextView.Dialog.Edit"
         android:inputType="text" android:importantForAutofill="no"
         tools:text="Title" />
 
     <ImageButton android:id="@+id/menu_button"
-        style="@android:style/Widget.DeviceDefault.ActionButton.Overflow"
+        style="?attr/actionOverflowButtonStyle"
         android:layout_width="48dp" android:layout_height="48dp"
         android:scaleType="centerInside"
         android:contentDescription="@string/configLabel_options" />

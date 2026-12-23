@@ -302,7 +302,8 @@ public class CalendarEventTemplateProvider extends ContentProvider
         if (context != null)
         {
             String calendar = uri.getLastPathSegment();
-            String[] strings = SuntimesCalendarSettings.loadPrefCalendarStrings(context, calendar, new CalendarEventStrings()).getValues();
+            CalendarEventStrings eventStrings = SuntimesCalendarSettings.loadPrefCalendarStrings(context, calendar, null);
+            String[] strings = (eventStrings != null ? eventStrings.getValues() : new String[0]);
 
             for (int i=0; i<strings.length; i++)
             {

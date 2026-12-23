@@ -30,6 +30,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import com.forrestguice.suntimes.annotation.Nullable;
 import com.forrestguice.suntimescalendars.R;
 import com.forrestguice.suntimeswidget.calendar.CalendarEventTemplate;
 import com.forrestguice.suntimeswidget.calendar.SuntimesCalendarAdapter;
@@ -58,6 +59,7 @@ public class TemplatePreviewAdapter extends RecyclerView.Adapter<TemplatePreview
 {
     protected final WeakReference<Context> contextRef;
     protected String calendar;
+    @Nullable
     protected SuntimesCalendar calendarObj;
     protected CalendarEventTemplate template;
     protected SuntimesCalendarSettings settings;
@@ -254,7 +256,7 @@ public class TemplatePreviewAdapter extends RecyclerView.Adapter<TemplatePreview
     /**
      * CalendarEntryPreviewItem
      */
-    protected static final class CalendarEntryPreviewItem
+    public static class CalendarEntryPreviewItem
     {
         public CalendarEntryPreviewItem(ContentValues values) {
             this.values = values;
@@ -372,7 +374,7 @@ public class TemplatePreviewAdapter extends RecyclerView.Adapter<TemplatePreview
      * TemplatePreviewItem
      */
     @Deprecated
-    protected static final class TemplatePreviewItem
+    public static class TemplatePreviewItem
     {
         public TemplatePreviewItem(SuntimesCalendar calendar, CalendarEventTemplate template, int eventIndex, String[] location, ContentValues values)
         {

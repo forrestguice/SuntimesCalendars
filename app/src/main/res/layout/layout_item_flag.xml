@@ -9,7 +9,7 @@
     <CheckBox android:id="@+id/check_flag"
         android:layout_width="0dp" android:layout_height="match_parent"
         android:layout_weight="1"
-        android:textSize="?attr/text_size_small"
+        style="@style/TextView.Dialog.Check"
         android:drawablePadding="8dp"
         tools:text="Event Name" />
 

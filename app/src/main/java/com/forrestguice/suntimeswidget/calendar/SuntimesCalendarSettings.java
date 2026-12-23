@@ -267,14 +267,14 @@ public class SuntimesCalendarSettings
         prefs.putString(PREF_KEY_CALENDARS_TEMPLATE_STRINGS + calendar, TextUtils.join(STRINGS_DELIMITER, strings.getValues()));
         prefs.apply();
     }
-    public static CalendarEventStrings loadPrefCalendarStrings(Context context, String calendar, CalendarEventStrings defaultStrings)
+    public static CalendarEventStrings loadPrefCalendarStrings(Context context, String calendar, @Nullable CalendarEventStrings defaultStrings)
     {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         String s = prefs.getString(PREF_KEY_CALENDARS_TEMPLATE_STRINGS + calendar, null);
         if (s != null)
         {
             String[] v = s.split("\\" + STRINGS_DELIMITER);
-            if (v.length == defaultStrings.getValues().length) {
+            if (defaultStrings == null || v.length == defaultStrings.getValues().length) {
                 return new CalendarEventStrings(v);
             } else return defaultStrings;
         } else return defaultStrings;

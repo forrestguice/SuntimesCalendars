@@ -126,6 +126,9 @@ public class SuntimesCalendarActivity extends AppCompatActivity
     public static final String ACTION_SHARE_URI = "action_shareuri";
     public static final String EXTRA_SHARE_URI = "shareUri";
 
+    public static final String ACTION_VIEW = Intent.ACTION_VIEW;
+    public static final String EXTRA_CALENDAR = "calendar";
+
     public static final String DIALOGTAG_ABOUT = "aboutdialog";
     public static final String DIALOGTAG_HELP = "helpdialog";
     public static final String DIALOGTAG_PROGRESS = "progressdialog";
@@ -377,6 +380,43 @@ public class SuntimesCalendarActivity extends AppCompatActivity
 
         } else {
             initMainFragment();
+        }
+
+        handleIntent(getIntent());
+    }
+
+    @Override
+    public void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        handleIntent(intent);
+    }
+
+    protected void handleIntent(@Nullable Intent intent)
+    {
+        String action = (intent != null ? intent.getAction() : null);
+        if (ACTION_VIEW.equals(action))
+        {
+            String calendar = intent.getStringExtra(EXTRA_CALENDAR);
+            if (calendar != null)
+            {
+                getWindow().getDecorView().post(new Runnable() {
+                    @Override
+                    public void run() {
+                        setHighlighted(calendar, true);
+                    }
+                });
+            }
+        }
+    }
+
+    protected void setHighlighted(String calendar, boolean value)
+    {
+        if (mainFragment != null)
+        {
+            SuntimesCalendarPreference pref = (SuntimesCalendarPreference) mainFragment.findPreference(SuntimesCalendarSettings.PREF_KEY_CALENDARS_CALENDAR + calendar);
+            if (pref != null) {
+                pref.setHighlighted(value);
+            }
         }
     }
 
