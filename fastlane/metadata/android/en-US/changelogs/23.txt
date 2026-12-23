@@ -1,2 +1,4 @@
+- fixes bug where addon calendars are not listed (Android 11+).
+- fixes bug where addon calendars don't display 'template preview' or 'event strings'.
 - fixes miscellaneous accessibility issues (WCAG) (#80).
 - adds translation to Italian.
